@@ -58,7 +58,7 @@ Existing regular files or directories are moved to timestamped backups before li
 
 The Neovim bridge is no longer loaded by this configuration. Restart Pi to unload it from existing sessions.
 
-To migrate only Pi without reinstalling terminal or system packages, run `./install.sh --pi-only`. See [Pi setup and validation](docs/pi.md). Credentials, sessions, and installed packages are not copied into this repository.
+To migrate only Pi without reinstalling terminal or system packages, run `./install.sh --pi-only`. Inside an existing Linux Docker sandbox with the development tools already installed, use `./install.sh --sandbox-only` for a reduced, separate Pi profile. This does not install Docker or create a VM. See [Pi setup and validation](docs/pi.md). Credentials, sessions, and installed packages are not copied into this repository.
 
 ## Tmux navigation
 
