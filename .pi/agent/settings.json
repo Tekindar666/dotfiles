@@ -3,7 +3,7 @@
   "theme": "system",
   "defaultProvider": "openai",
   "defaultModel": "gpt-6-astra",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "high",
   "npmCommand": [
     "pnpm"
   ],
