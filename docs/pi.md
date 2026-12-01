@@ -16,6 +16,43 @@ Credentials, sessions, trust decisions, installed packages, and other runtime st
 
 Restart Pi after migration so previously loaded integrations are unloaded. Do not delete the previous checkout or archive its remote until the new configuration has been verified. The old repository should remain private because its history contains company-specific material.
 
+## Inside a Docker sandbox
+
+Host-side sandbox installation and the Dockerfile are separate from this installer. Inside an existing Linux sandbox, with this checkout available, run:
+
+```bash
+./install.sh --sandbox-only
+PI_CODING_AGENT_DIR="$HOME/.pi/sandbox-agent" pi
+```
+
+The Dockerfile must provide Bash, Node.js 22.19 or newer, npm, pnpm, Pi, Git, and curl on `PATH`. The flag checks these prerequisites before changing configuration. It does not install packages, create a VM, configure networking, or prove that the current machine is isolated. Do not run it on the host expecting it to create isolation.
+
+This mode configures a separate profile at `~/.pi/sandbox-agent`, leaving `~/.pi/agent` and host dotfiles untouched. Set `PI_CODING_AGENT_DIR` to that absolute path in the sandbox environment to use plain `pi`; without it, Pi uses its normal profile. Run the installer as the same user that will run Pi, not as root on behalf of that user.
+
+The profile includes:
+
+- Shared model, UI, and pinned package preferences, with device/changelog state omitted.
+- Shared instructions, keybindings, Zentui preferences, and the Nordic theme.
+- The custom header, exit, and handoff extensions; no host tmux or Workmux integration.
+- The review and documentation prompts; no automatic PR workflow.
+- The codebase-research, grill-me, retro, and system-design skills.
+
+`settings.json` is generated from the shared settings on each installer run; edit the shared configuration rather than this generated file. Selected resources are symlinked individually, so the checkout must remain accessible at the same path inside the sandbox. Changed regular configuration files are backed up before replacement. Unchanged settings do not produce extra backups. Credentials, sessions, and trust decisions in the sandbox profile survive reruns.
+
+Personal MCP configuration is not linked, and built-in MCP is disabled by default. Trusted project settings or later configuration changes can enable integrations; this profile is a convenience, not a security policy. Extra resources already present in the profile are not deleted. Use a fresh sandbox and profile rather than copying a personal Pi home directory.
+
+Keep Neovim, tmux, and authenticated Git operations on the homelab host. Share only the project checkout with the sandbox; run Pi, project commands, tests, and preview servers inside. Disable SSH-agent forwarding in the host's Docker Sandbox configuration, and do not share host sockets, credential directories, or project secrets. This flag cannot enforce those host-side boundaries. Git is available inside for inspecting changes, but host-only Git authentication does not prevent the agent from modifying a shared `.git` directory.
+
+Provider authentication and preview port publishing are not configured by this mode. Do not bake credentials into an image. Any credentials placed inside the VM are readable there. See the [Codex host-side proxy experiment](../sandbox/README.md) for the kit, account-claim helper, and live verification steps. Its offline checks pass; real proxy requests and refresh still require verification.
+
+Validate the installer without running Docker or authenticating:
+
+```bash
+node --test tests/sandbox-install.test.mjs
+```
+
+These tests use temporary homes and stubbed prerequisites. They cover configuration selection, reruns, preservation of local state, early failures, and the existing `--pi-only` path. They do not validate a real Docker Sandbox, provider connection, or preview server.
+
 ## Personal workflow
 
 - `AGENTS.md` owns pairing, safety, validation, and delivery rules.
