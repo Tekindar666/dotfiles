@@ -66,7 +66,7 @@ test("kit uses OAuth-only sentinel credentials at the sandbox profile path", () 
     assert.match(spec, /access: "\{\{\.AccessToken\}\}"/);
     assert.match(spec, /refresh: "\{\{\.RefreshToken\}\}"/);
     assert.match(spec, /expires: "\{\{\.ExpiresAt\}\}"/);
-    assert.match(spec, /- --transport\n    - sse/);
+    assert.doesNotMatch(spec, /--transport/);
     assert.doesNotMatch(spec, /passthrough: true|apiKey:|OPENAI_API_KEY|accountId:/);
 });
 

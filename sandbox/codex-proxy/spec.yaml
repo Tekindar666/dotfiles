@@ -26,8 +26,6 @@ sandbox:
     - openai-codex
     - --model
     - "${{ kit.args.model }}"
-    - --transport
-    - sse
 
 credentials:
   - service: openai

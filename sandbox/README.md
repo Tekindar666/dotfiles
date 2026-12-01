@@ -106,13 +106,13 @@ This consumes a small amount of your subscription allowance. It disables tools a
 
 ```bash
 sbx exec pi-proxy-test pi \
-  --provider openai-codex --model gpt-5.6-luna --transport sse \
+  --provider openai-codex --model gpt-5.6-luna \
   --no-tools --no-extensions --no-skills --no-themes \
   --no-prompt-templates --no-context-files --no-session \
   -p 'Reply with exactly: proxy-ok'
 ```
 
-Expect `proxy-ok`. SSE (streaming HTTP) is chosen explicitly so the first test exercises the HTTP proxy rather than assuming WebSocket handling is equivalent.
+Expect `proxy-ok`. Pi uses its default transport; the tested Pi 1.7.0 CLI does not support a `--transport` option.
 
 If this fails, stop and inspect the error. A `ready` result from `pi auth check` proves credential resolution only, not a successful proxy request. Do not fix a failure by copying real credentials into the VM or enabling OAuth `passthrough`.
 
