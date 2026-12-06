@@ -53,8 +53,8 @@ complete Google preset.
 
 ## Project-specific checks
 
-Keep tsgo for language features and type checking, using the project's own
-`tsconfig.json`. This starter doesn't set compiler options or enable Oxlint's
+Keep TypeScript 7's native `tsc` for language features and type checking, using
+the project's own `tsconfig.json`. This starter doesn't set compiler options or enable Oxlint's
 separate type-aware engine. Add framework/test plugins and generated-file ignores
 in the consuming project as needed; none are assumed here.
 

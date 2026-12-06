@@ -105,8 +105,7 @@ return {
       },
       servers = {
         eslint = { enabled = false },
-        vtsls = { enabled = false },
-        tsgo = {
+        tsc = {
           settings = {
             ["js/ts"] = {
               inlayHints = {

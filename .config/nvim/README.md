@@ -54,7 +54,7 @@ lua/
 - **blink.cmp** — completion with automatic type/documentation details (super-tab preset, no ghost text)
 - **nvim-lspconfig** — LSP config; inlay hints off, virtual text off, underline diagnostics
 - **Mason** extras include `shellcheck`, `shfmt`, `jdtls`, `checkstyle`, `oxlint`, and `oxfmt`. After saving and restarting Neovim, use `:MasonInstall oxlint oxfmt` if they aren't installed yet. Previously installed ESLint/Prettier binaries are not automatically uninstalled.
-- **tsgo** — native TypeScript/JS language server (LSP support is still in progress upstream)
+- **tsc** — TypeScript 7's native TypeScript/JS language server (`tsc --lsp`)
 
 ### Extra
 - **typst-preview.nvim** — live Typst preview

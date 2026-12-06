@@ -20,6 +20,7 @@ vim.opt.foldenable = true
 -- Disable session autoload on startup
 vim.g.persistence_autoload = false
 vim.g.autoformat = true
+vim.g.lazyvim_ts_lsp = "tsc"
 -- disable animations
 vim.g.snacks_animate = false
 --vim.opt.statuscolumn = "%s%=%l  "
