@@ -9,7 +9,8 @@
   ],
   "packages": [
     "npm:pi-zentui@0.18.1",
-    "npm:pi-web-access@0.13.0"
+    "npm:pi-web-access@0.13.0",
+    "npm:modern-web-guidance@1.0.3"
   ],
   "outputPad": 1,
   "hideThinkingBlock": true,
