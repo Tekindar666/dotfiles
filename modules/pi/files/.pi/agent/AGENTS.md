@@ -21,3 +21,7 @@ check relevant project and subdirectory AGENTS.md files, and README.md when more
 - don't expose secrets or put credentials and private machine-local state in the repo.
 - run relevant checks for changes you implement. say what passed, failed, or wasn't run. don't claim something works without evidence.
 - don't weaken tests, disable rules, or bypass hooks just to get a pass.
+
+## rex tabs
+
+when running inside rex (`$REX_BLOCK` is set), rename your own tab to a short 1–3 word title for the current task, e.g. `rex window rename "$(rex whoami --json | jq -r .window_id)" "SF Weather"`. do it at the start, and again only if the topic clearly changes. don't rename other tabs. if it fails, skip it silently.
