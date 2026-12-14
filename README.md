@@ -54,6 +54,16 @@ To link configuration without installing packages:
 
 Existing regular files or directories are moved to timestamped backups before linking.
 
+## Tests
+
+There is no CI. Run the tests locally before merging installer changes:
+
+```bash
+tests/run-local.sh
+```
+
+It runs the sandbox tests and the install smoke test with a temporary `$HOME`. On macOS it also runs the Arch smoke test in Docker when Docker is running.
+
 ## Pi
 
 The Neovim bridge is no longer loaded by this configuration. Restart Pi to unload it from existing sessions.
