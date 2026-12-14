@@ -1,0 +1,9 @@
+#:schema https://worktrunk.dev/schema/user-config.json
+
+# The default worktree-path already places worktrees at <repo>.<branch> next to the repo.
+
+# Set up front so declining the prompt doesn't make wt write to this tracked file.
+skip-shell-integration-prompt = true
+
+[pre-start]
+setup = "if [ -f ./setup.sh ]; then ./setup.sh {{ primary_worktree_path }}; fi"
