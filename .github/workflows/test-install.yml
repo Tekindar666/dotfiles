@@ -33,6 +33,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Install tmux
+        run: brew install tmux
+
       - name: Run install smoke test
         run: tests/install-smoke.sh macos
 
@@ -51,7 +54,7 @@ jobs:
             archlinux:latest \
             bash -lc '
               set -euo pipefail
-              pacman -Syu --needed --noconfirm git zsh
+              pacman -Syu --needed --noconfirm git tmux zsh
               cp -a /workspace /tmp/dotfiles
               cd /tmp/dotfiles
               tests/install-smoke.sh arch
