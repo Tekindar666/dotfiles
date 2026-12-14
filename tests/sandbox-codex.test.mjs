@@ -5,11 +5,11 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { accountIdFromPi, accountPayload } from "../sandbox/codex-account.mjs";
+import { accountIdFromPi, accountPayload } from "../modules/pi/sandbox/codex-account.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const accountId = "00000000-0000-4000-8000-000000000000";
-const helper = path.join(root, "sandbox/codex-account.mjs");
+const helper = path.join(root, "modules/pi/sandbox/codex-account.mjs");
 
 function decode(payload) {
     return JSON.parse(atob(payload));
@@ -59,7 +59,7 @@ test("environment input works without opening an auth file", () => {
 });
 
 test("kit uses OAuth-only sentinel credentials at the sandbox profile path", () => {
-    const spec = fs.readFileSync(path.join(root, "sandbox/codex-proxy/spec.yaml"), "utf8");
+    const spec = fs.readFileSync(path.join(root, "modules/pi/sandbox/codex-proxy/spec.yaml"), "utf8");
     assert.match(spec, /service: openai/);
     assert.match(spec, /path: \/home\/agent\/\.pi\/sandbox-agent\/auth.json/);
     assert.match(spec, /eyJhbGciOiJub25lIn0\.\$\{\{ kit\.args\.account_payload \}\}\.proxy-managed/);
@@ -75,7 +75,7 @@ test("sbx validates the kit and rejects missing or malformed arguments", (t) => 
         t.skip("sbx is not installed");
         return;
     }
-    const args = ["kit", "validate", path.join(root, "sandbox/codex-proxy"), "--offline"];
+    const args = ["kit", "validate", path.join(root, "modules/pi/sandbox/codex-proxy"), "--offline"];
     const valid = spawnSync("sbx", [...args, "--kit-arg", `account_payload=${accountPayload(accountId)}`], { encoding: "utf8" });
     assert.equal(valid.status, 0, valid.stdout + valid.stderr);
     assert.notEqual(spawnSync("sbx", args).status, 0);

@@ -1,0 +1,5 @@
+description = "Fastfetch system info"
+
+[packages]
+brew = ["fastfetch"]
+pacman = ["fastfetch"]

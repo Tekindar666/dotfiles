@@ -7,6 +7,18 @@ cd "$REPO_DIR"
 
 step() { printf '\n== %s\n' "$1"; }
 
+step "Go checks"
+(
+    cd tui
+    unformatted="$(gofmt -l .)"
+    if [[ -n "$unformatted" ]]; then
+        printf 'gofmt needed:\n%s\n' "$unformatted" >&2
+        exit 1
+    fi
+    go vet ./...
+    go test ./...
+)
+
 step "Sandbox tests"
 bash -n install.sh
 node --test tests/sandbox-*.test.mjs
@@ -34,7 +46,7 @@ docker run --rm --platform linux/amd64 \
     archlinux:latest \
     bash -c '
         set -euo pipefail
-        pacman -Syu --needed --noconfirm git tmux zsh >/dev/null
+        pacman -Syu --needed --noconfirm git go tmux zsh >/dev/null
         mkdir /tmp/dotfiles
         cd /workspace
         # Copy tracked and new files only, so ignored local state (Pi auth, tmux plugins) stays out.

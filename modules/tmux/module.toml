@@ -1,0 +1,5 @@
+description = "Tmux configuration and plugins"
+
+[packages]
+brew = ["tmux"]
+pacman = ["tmux"]

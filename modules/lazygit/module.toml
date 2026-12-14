@@ -1,0 +1,11 @@
+description = "Lazygit terminal UI for Git"
+requires = ["git"]
+
+[packages]
+brew = ["lazygit"]
+pacman = ["lazygit"]
+
+[[extra_link]]
+source = "files/.config/lazygit/config.yml"
+target = "Library/Application Support/lazygit/config.yml"
+platform = "macos"

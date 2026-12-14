@@ -1,0 +1,6 @@
+description = "Workmux tmux worktree manager"
+requires = ["tmux"]
+
+[packages]
+brew = ["raine/workmux/workmux"]
+aur = ["workmux-bin"]
