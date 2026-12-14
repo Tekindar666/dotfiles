@@ -2,4 +2,4 @@ description = "Fcitx5 input method appearance"
 link = "files"
 
 [packages]
-pacman = ["fcitx5", "fcitx5-chinese-addons", "fcitx5-configtool"]
+pacman = ["fcitx5", "fcitx5-configtool"]

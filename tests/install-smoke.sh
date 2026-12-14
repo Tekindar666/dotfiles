@@ -88,11 +88,14 @@ if [[ -n "$(find "$DRY_HOME" -mindepth 1 -print -quit)" ]]; then
     fail "apply --dry-run changed the home directory"
 fi
 
-# sddm writes to /usr and /etc, so real applies leave it out.
+# sddm writes to /usr and /etc and rime clones rime-ice, so real applies leave them out.
 apply_modules=""
 for module_dir in "$MODULES"/*/; do
     name="$(basename "$module_dir")"
-    [[ "$name" != sddm ]] && available "$name" || continue
+    case "$name" in
+        sddm | rime) continue ;;
+    esac
+    available "$name" || continue
     apply_modules="${apply_modules:+$apply_modules,}$name"
 done
 

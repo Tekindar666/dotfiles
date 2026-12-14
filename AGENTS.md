@@ -12,10 +12,11 @@
 - `modules/zsh/files-<platform>/.zshrc` — platform Zsh entrypoints; `modules/zsh/files/.config/zsh/platform/` — platform shell paths
 - `modules/pi/sandbox/` — Pi sandbox image and Codex proxy kit
 - `modules/{hyprland,ags,vicinae,sddm}/` — Arch-only desktop session; `modules/sddm/` holds the theme its step installs into `/usr` and `/etc`
+- `modules/rime/` — Fcitx5 Rime package and a step that clones rime-ice into `~/.local/share/fcitx5/rime`
 - `tui/` — Go TUI and CLI (`dotfiles`): module selection, packages, links, steps
 - `install.sh` — downloads the release binary (or builds with Go) and runs it; `--pi-only` and `--sandbox-only` stay plain Bash
 - `.github/workflows/release.yml` — on `v*` tags, builds `dotfiles_{darwin,linux}_{amd64,arm64}` and uploads them to a GitHub release
-- `tests/run-local.sh` — Go checks, sandbox tests, the bootstrap smoke test, and the install smoke test
+- `tests/run-local.sh` — Go checks, sandbox tests, the bootstrap smoke test, the Rime step test, and the install smoke test
 
 ## Module conventions
 
@@ -35,3 +36,5 @@
 6. Keep machine-specific display settings in `modules/hyprland/files/.config/hypr/modules/monitors.lua`.
 7. Keep steps that change system files (like SDDM) in their own module, so linking never needs system changes.
 8. Don't put shared terminal configuration or credentials in desktop modules.
+9. Don't vendor rime-ice; the `rime` step clones it from upstream. Keep Rime user dictionaries (`*.userdb`), `user.yaml`, `installation.yaml`, `sync/`, and `build/` local.
+10. Keep the Rime step idempotent; it must never clone over or overwrite an existing Rime user folder.
