@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, realpathSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -8,7 +8,8 @@ import { test } from "node:test";
 const aliases = path.resolve(".config/zsh/aliases.zsh");
 
 test("pi-sandbox creates once, reuses by path, and stops on failures", () => {
-    const root = mkdtempSync(path.join(tmpdir(), "sandbox-shell-"));
+    // pi-sandbox resolves symlinks; macOS tmpdir is under the /var -> /private/var link.
+    const root = realpathSync(mkdtempSync(path.join(tmpdir(), "sandbox-shell-")));
     try {
         const home = path.join(root, "home");
         const workspace = path.join(root, "project with spaces");
