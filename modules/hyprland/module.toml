@@ -1,0 +1,10 @@
+description = "Hyprland desktop session and Hyprpaper"
+platforms = ["arch"]
+requires = ["ags", "fcitx5", "vicinae"]
+
+[packages]
+pacman = [
+  "hyprland", "hyprpaper", "networkmanager", "network-manager-applet", "blueman", "bluez",
+  "bluez-utils", "polkit-gnome", "nautilus", "python", "pipewire", "pipewire-audio",
+  "pipewire-pulse", "wireplumber", "xdg-desktop-portal-hyprland", "xdg-desktop-portal-gtk",
+]

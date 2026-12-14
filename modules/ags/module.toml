@@ -1,0 +1,6 @@
+description = "AGS bar, panels, and notifications"
+platforms = ["arch"]
+
+[packages]
+pacman = ["ddcutil", "brightnessctl"]
+aur = ["aylurs-gtk-shell-git", "libastal-meta"]

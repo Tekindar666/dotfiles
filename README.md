@@ -6,7 +6,7 @@ Shared configuration for macOS and Arch Linux.
 
 - **main** — active cross-platform configuration
 - **macos** — historical macOS snapshot
-- **hyprland** — historical Hyprland snapshot retained for reference; active desktop configuration lives in [hyprland-dotfiles](https://github.com/Tekindar666/hyprland-dotfiles)
+- **hyprland** — historical Hyprland snapshot retained for reference; active desktop configuration lives in the Arch-only modules on `main`
 
 New work belongs on `main`. The historical branches are retained for reference.
 
@@ -24,8 +24,10 @@ New work belongs on `main`. The historical branches are retained for reference.
 - Git
 - Workmux
 - Pi (personal settings, skills, extensions, and theme)
+- Hyprland desktop on Arch: Hyprland, Hyprpaper, AGS, Vicinae, and the Nord SDDM theme (see [Hyprland desktop](docs/hyprland.md))
+- Handy (speech-to-text)
 
-Hyprland desktop configuration is maintained in [hyprland-dotfiles](https://github.com/Tekindar666/hyprland-dotfiles). Karabiner, OpenCode, Zed, and Claude configuration are managed outside this public repository. Pi credentials and runtime state remain machine-local.
+Karabiner, OpenCode, Zed, and Claude configuration are managed outside this public repository. Pi credentials and runtime state remain machine-local.
 
 ## Install
 
@@ -106,7 +108,8 @@ modules/<name>/
 ```
 
 `core` is always on. Current modules: core, zsh, git, nvim, tmux, lazygit, starship, lsd,
-fastfetch, ghostty, kitty, zed, gh-dash, workmux, pi, fcitx5.
+fastfetch, ghostty, kitty, zed, gh-dash, workmux, pi, fcitx5, handy, and the Arch-only desktop
+modules hyprland, ags, vicinae, and sddm.
 
 `module.toml` (every field is optional):
 
@@ -212,4 +215,3 @@ Run `lsd` directly; no `ls` alias is installed.
 
 - Credentials and environment variables belong in `~/.env`, which is not tracked.
 - Local application state should not be added to this repository.
-- Hyprland configuration is maintained separately in [hyprland-dotfiles](https://github.com/Tekindar666/hyprland-dotfiles).

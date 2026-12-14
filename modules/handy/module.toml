@@ -1,0 +1,5 @@
+description = "Handy speech-to-text"
+
+[packages]
+cask = ["handy"]
+aur = ["handy-bin"]
