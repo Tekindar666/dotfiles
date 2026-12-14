@@ -19,7 +19,7 @@
         "-y",
         "@playwright/mcp@0.0.81",
         "--executable-path",
-        "/usr/bin/chromium",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         "--user-data-dir",
         "~/.local/share/pi/playwright-profile",
         "--output-dir",

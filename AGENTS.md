@@ -19,3 +19,4 @@
 2. Reuse shared functions and prefer minimal configuration.
 3. Keep private and machine-local application state outside this repository.
 4. Keep Hyprland, Hyprpaper, Dunst, Rofi, Waybar, and SDDM configuration in `Tekindar666/hyprland-dotfiles`.
+5. Track only Fcitx5 appearance settings; keep dictionaries, history, caches, and input state local.

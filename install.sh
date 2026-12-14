@@ -357,14 +357,22 @@ for item in "$SCRIPT_DIR/.config"/*; do
     [[ -e "$item" ]] || continue
     # Git may contain machine-local files; link only ignore via install_pi_config.
     [[ "$item" == "$SCRIPT_DIR/.config/git" ]] && continue
+    # Fcitx writes its own state beside these files; link only tracked files.
+    [[ "$item" == "$SCRIPT_DIR/.config/fcitx5" ]] && continue
     link_path "$item" "$HOME/.config/$(basename "$item")"
 done
 
 link_path "$SCRIPT_DIR/.config/zsh/entrypoints/$PLATFORM.zsh" "$HOME/.zshrc"
 link_path "$SCRIPT_DIR/.gitconfig" "$HOME/.gitconfig"
 
+if [[ "$PLATFORM" == "arch" ]]; then
+    link_path "$SCRIPT_DIR/.config/fcitx5/conf/classicui.conf" "$HOME/.config/fcitx5/conf/classicui.conf"
+    link_path "$SCRIPT_DIR/.local/share/fcitx5/themes/nordic" "$HOME/.local/share/fcitx5/themes/nordic"
+fi
+
 if [[ "$PLATFORM" == "macos" ]]; then
     link_path "$SCRIPT_DIR/.config/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
+    link_path "$SCRIPT_DIR/.config/fcitx5/conf/webpanel.conf" "$HOME/.config/fcitx5/conf/webpanel.conf"
 fi
 
 if [[ ! -d "$HOME/.config/tmux/plugins/tpm" ]]; then
