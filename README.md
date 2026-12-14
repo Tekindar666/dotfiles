@@ -23,10 +23,16 @@ New work belongs on `main`. The historical branches are retained for reference.
 - lsd (Nordic colors and file icons matched to Oil/Yazi)
 - Git
 - Workmux
+- mise (Node.js, Go, Rust, and Python versions; see below)
 - Pi (personal settings, skills, extensions, and theme)
 - Hyprland desktop on Arch: Hyprland, Hyprpaper, AGS, Vicinae, and the Nord SDDM theme (see [Hyprland desktop](docs/hyprland.md))
 - Handy (speech-to-text)
 - Fcitx5 appearance and Rime with [rime-ice (雾凇拼音)](https://github.com/iDvel/rime-ice) (see [Rime](#rime))
+
+mise sets the default runtime versions in `~/.config/mise/config.toml`; the `mise` module's step runs
+`mise install`, and Zsh runs `mise activate zsh` when mise is installed. `mise use -g node@24` updates the
+tracked file. Projects pin their own versions with a `mise.toml`. Installs, caches, and trust
+decisions stay outside the repo.
 
 Karabiner, OpenCode, Zed, and Claude configuration are managed outside this public repository. Pi credentials and runtime state remain machine-local.
 
@@ -109,7 +115,7 @@ modules/<name>/
 ```
 
 `core` is always on. Current modules: core, zsh, git, nvim, tmux, lazygit, starship, lsd,
-fastfetch, ghostty, kitty, zed, gh-dash, workmux, pi, fcitx5, rime, handy, and the Arch-only desktop
+fastfetch, ghostty, kitty, zed, gh-dash, workmux, mise, pi, fcitx5, rime, handy, and the Arch-only desktop
 modules hyprland, ags, vicinae, and sddm.
 
 `module.toml` (every field is optional):

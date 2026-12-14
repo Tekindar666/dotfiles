@@ -34,8 +34,14 @@ mkdir -p "$TEST_HOME" "$DRY_HOME" "$OLD_HOME"
 # HOME stays real so Go keeps its module cache, and DOTFILES_DEV=1 builds tui/ instead of
 # downloading a release into the real home; the installer gets --home instead.
 command -v go &>/dev/null || { echo "Go is required for the install smoke test" >&2; exit 1; }
+# A stub mise keeps the mise step from downloading runtimes into the test home.
+STUB_BIN="$TEST_ROOT/stub-bin"
+MISE_LOG="$TEST_ROOT/mise.log"
+mkdir -p "$STUB_BIN"
+printf '#!/usr/bin/env bash\necho "$*" >>"%s"\n' "$MISE_LOG" >"$STUB_BIN/mise"
+chmod +x "$STUB_BIN/mise"
 install() {
-    DOTFILES_DEV=1 "$REPO_DIR/install.sh" apply --skip-packages "$@"
+    PATH="$STUB_BIN:$PATH" DOTFILES_DEV=1 "$REPO_DIR/install.sh" apply --skip-packages "$@"
 }
 
 fail() {
@@ -150,6 +156,7 @@ expect_real_dir "$TEST_HOME/.config/fcitx5"
 [[ -f "$TEST_HOME/.config/dotfiles/state.toml" ]] || fail "apply did not save state"
 
 expect_no_backups "$TEST_HOME"
+grep -qx install "$MISE_LOG" || fail "mise step did not run mise install"
 
 HOME="$TEST_HOME" zsh -fc 'source "$HOME/.zshrc"; [[ "$EDITOR" == "nvim" ]]'
 

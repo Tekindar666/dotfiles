@@ -75,5 +75,8 @@ modules/pi/files/.pi/agent/sessions/
 modules/pi/files/.pi/agent/workers/
 modules/pi/files/.pi/agent/delegation-*/
 
+# mise local overrides
+modules/mise/files/.config/mise/*.local.toml
+
 # Homebrew
 Brewfile.lock.json
