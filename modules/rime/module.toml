@@ -1,0 +1,5 @@
+description = "Rime input for Fcitx5 with rime-ice (雾凇拼音)"
+requires = ["fcitx5"]
+
+[packages]
+pacman = ["fcitx5-rime"]

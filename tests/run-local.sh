@@ -26,6 +26,9 @@ node --test tests/sandbox-*.test.mjs
 step "Bootstrap smoke test"
 tests/bootstrap-smoke.sh
 
+step "Rime step test"
+tests/rime-step.sh
+
 case "$(uname -s)" in
     Darwin)
         step "macOS install smoke test"

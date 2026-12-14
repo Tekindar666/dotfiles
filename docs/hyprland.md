@@ -13,7 +13,7 @@ The Arch desktop session is split into modules:
 ## Session
 
 The session expects Hyprland with Lua configuration support plus Hyprpaper, AGS (Astal), Vicinae,
-NetworkManager Applet, Blueman, Fcitx5 with `fcitx5-chinese-addons`, Handy, and the GNOME PolicyKit agent.
+NetworkManager Applet, Blueman, Fcitx5 with Rime (the `rime` module), Handy, and the GNOME PolicyKit agent.
 AGS provides the notification daemon and center. Reload or restart the session after changes.
 
 The display uses the connected monitor's preferred mode and 1.5× scaling, which suits single-monitor

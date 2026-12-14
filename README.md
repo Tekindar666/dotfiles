@@ -26,6 +26,7 @@ New work belongs on `main`. The historical branches are retained for reference.
 - Pi (personal settings, skills, extensions, and theme)
 - Hyprland desktop on Arch: Hyprland, Hyprpaper, AGS, Vicinae, and the Nord SDDM theme (see [Hyprland desktop](docs/hyprland.md))
 - Handy (speech-to-text)
+- Fcitx5 appearance and Rime with [rime-ice (雾凇拼音)](https://github.com/iDvel/rime-ice) (see [Rime](#rime))
 
 Karabiner, OpenCode, Zed, and Claude configuration are managed outside this public repository. Pi credentials and runtime state remain machine-local.
 
@@ -108,7 +109,7 @@ modules/<name>/
 ```
 
 `core` is always on. Current modules: core, zsh, git, nvim, tmux, lazygit, starship, lsd,
-fastfetch, ghostty, kitty, zed, gh-dash, workmux, pi, fcitx5, handy, and the Arch-only desktop
+fastfetch, ghostty, kitty, zed, gh-dash, workmux, pi, fcitx5, rime, handy, and the Arch-only desktop
 modules hyprland, ags, vicinae, and sddm.
 
 `module.toml` (every field is optional):
@@ -155,13 +156,36 @@ There is no CI. Run the tests locally before merging installer changes:
 tests/run-local.sh
 ```
 
-It runs `gofmt`, `go vet`, and `go test` in `tui/`, the sandbox tests, the bootstrap smoke test (release download and Go fallback with a temporary `HOME`, under Bash 3.2 when available), and the install smoke test with a temporary home. On macOS it also runs the Arch smoke test in Docker when Docker is running.
+It runs `gofmt`, `go vet`, and `go test` in `tui/`, the sandbox tests, the bootstrap smoke test (release download and Go fallback with a temporary `HOME`, under Bash 3.2 when available), the Rime step test (with a stub `git`), and the install smoke test with a temporary home. On macOS it also runs the Arch smoke test in Docker when Docker is running.
 
 ## Pi
 
 The Neovim bridge is no longer loaded by this configuration. Restart Pi to unload it from existing sessions.
 
 To migrate only Pi without reinstalling terminal or system packages, run `./install.sh --pi-only`. Inside an existing Linux Docker sandbox with the development tools already installed, use `./install.sh --sandbox-only` for a reduced, separate Pi profile. This does not install Docker or create a VM. See [Pi setup and validation](docs/pi.md). Credentials, sessions, and installed packages are not copied into this repository.
+
+## Rime
+
+The `rime` module requires `fcitx5` and installs `fcitx5-rime` on Arch. Its step clones
+[rime-ice](https://github.com/iDvel/rime-ice) with `git clone --depth 1` into
+`~/.local/share/fcitx5/rime` (override with `RIME_DIR`). Run it before first switching to Rime, then
+add Rime as an input method and redeploy (重新部署).
+
+- If rime-ice is already there, the step only prints the update command.
+- If the folder is a different Git checkout or already has files, the step warns and skips it, so a
+  hand-made Rime folder and its user dictionary are never touched.
+
+To update:
+
+```bash
+git -C ~/.local/share/fcitx5/rime pull --ff-only
+```
+
+Then redeploy Rime.
+
+On macOS, Fcitx5 is not in Homebrew. Download the Rime edition `Fcitx5-Rime.zip` from
+[fcitx5-macos-installer releases](https://github.com/fcitx-contrib/fcitx5-macos-installer/releases)
+and install it by hand. The step prints this note while `/Library/Input Methods/Fcitx5.app` is missing.
 
 ## Tmux navigation
 
