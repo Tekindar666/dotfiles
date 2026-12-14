@@ -4,13 +4,14 @@
 
 - **main** — active shared configuration for macOS and Arch Linux
 - **macos** — historical macOS snapshot; do not add new work
-- **hyprland** — historical Hyprland snapshot retained for reference; active desktop configuration belongs in `Tekindar666/hyprland-dotfiles`
+- **hyprland** — historical Hyprland snapshot retained for reference; active desktop configuration lives in the Arch-only modules on `main`
 
 ## Structure
 
 - `modules/<name>/` — one module per app: `module.toml`, `files/`, `files-macos/`, `files-arch/`, `steps/*.sh`
 - `modules/zsh/files-<platform>/.zshrc` — platform Zsh entrypoints; `modules/zsh/files/.config/zsh/platform/` — platform shell paths
 - `modules/pi/sandbox/` — Pi sandbox image and Codex proxy kit
+- `modules/{hyprland,ags,vicinae,sddm}/` — Arch-only desktop session; `modules/sddm/` holds the theme its step installs into `/usr` and `/etc`
 - `tui/` — Go TUI and CLI (`dotfiles`): module selection, packages, links, steps
 - `install.sh` — downloads the release binary (or builds with Go) and runs it; `--pi-only` and `--sandbox-only` stay plain Bash
 - `.github/workflows/release.yml` — on `v*` tags, builds `dotfiles_{darwin,linux}_{amd64,arm64}` and uploads them to a GitHub release
@@ -29,5 +30,8 @@
 1. Follow existing patterns and keep platform differences isolated.
 2. Reuse shared functions and prefer minimal configuration.
 3. Keep private and machine-local application state outside this repository.
-4. Keep Hyprland, Hyprpaper, Dunst, Rofi, Waybar, and SDDM configuration in `Tekindar666/hyprland-dotfiles`.
+4. Hyprland, Hyprpaper, AGS, Vicinae, and SDDM live in their own Arch-only modules. Dunst, Rofi, and Waybar are retired; don't add them back.
 5. Track only Fcitx5 appearance settings; keep dictionaries, history, caches, and input state local.
+6. Keep machine-specific display settings in `modules/hyprland/files/.config/hypr/modules/monitors.lua`.
+7. Keep steps that change system files (like SDDM) in their own module, so linking never needs system changes.
+8. Don't put shared terminal configuration or credentials in desktop modules.

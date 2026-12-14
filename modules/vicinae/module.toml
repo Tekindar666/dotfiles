@@ -1,0 +1,5 @@
+description = "Vicinae launcher and clipboard history"
+platforms = ["arch"]
+
+[packages]
+aur = ["vicinae-bin"]

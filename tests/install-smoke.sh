@@ -62,6 +62,12 @@ expect_real_dir() {
     [[ -d "$1" && ! -L "$1" ]] || fail "Expected a real directory: $1"
 }
 
+available() {
+    local platforms
+    platforms="$(grep -E '^platforms *=' "$MODULES/$1/module.toml" || true)"
+    [[ -z "$platforms" || "$platforms" == *"\"$EXPECTED_PLATFORM\""* ]]
+}
+
 expect_no_backups() {
     if find "$1" -name '*.backup.*' -print -quit | grep -q .; then
         fail "Unexpected backups in $1"
@@ -82,13 +88,23 @@ if [[ -n "$(find "$DRY_HOME" -mindepth 1 -print -quit)" ]]; then
     fail "apply --dry-run changed the home directory"
 fi
 
-install --yes --modules all --home "$TEST_HOME"
-install --yes --modules all --home "$TEST_HOME"
+# sddm writes to /usr and /etc, so real applies leave it out.
+apply_modules=""
+for module_dir in "$MODULES"/*/; do
+    name="$(basename "$module_dir")"
+    [[ "$name" != sddm ]] && available "$name" || continue
+    apply_modules="${apply_modules:+$apply_modules,}$name"
+done
+
+install --yes --modules "$apply_modules" --home "$TEST_HOME"
+install --yes --modules "$apply_modules" --home "$TEST_HOME"
 
 for module_dir in "$MODULES"/*/; do
-    case "$(basename "$module_dir")" in
+    name="$(basename "$module_dir")"
+    case "$name" in
         git | fcitx5) continue ;;
     esac
+    available "$name" || continue
     for source in "$module_dir"files/.config/*; do
         [[ -e "$source" ]] || continue
         expect_link "$TEST_HOME/.config/$(basename "$source")" "$source"
@@ -111,12 +127,20 @@ if [[ "$EXPECTED_PLATFORM" == "macos" ]]; then
     expect_link "$fcitx_conf/webpanel.conf" "$MODULES/fcitx5/files-macos/.config/fcitx5/conf/webpanel.conf"
     expect_missing "$fcitx_conf/classicui.conf"
     expect_missing "$TEST_HOME/.local/share/fcitx5"
+    expect_missing "$TEST_HOME/.config/hypr"
+    expect_missing "$TEST_HOME/.config/ags"
 else
     expect_link "$fcitx_conf/classicui.conf" "$MODULES/fcitx5/files-arch/.config/fcitx5/conf/classicui.conf"
     expect_real_dir "$nordic"
     expect_link "$nordic/theme.conf" "$MODULES/fcitx5/files-arch/.local/share/fcitx5/themes/nordic/theme.conf"
     expect_missing "$fcitx_conf/webpanel.conf"
     expect_missing "$TEST_HOME/Library"
+    expect_link "$TEST_HOME/.config/hypr" "$MODULES/hyprland/files/.config/hypr"
+    expect_link "$TEST_HOME/.config/ags" "$MODULES/ags/files/.config/ags"
+    [[ -f "$TEST_HOME/.config/hypr/assets/wallpaper.png" ]] || fail "Wallpaper asset is missing"
+    for retired in waybar dunst rofi; do
+        expect_missing "$TEST_HOME/.config/$retired"
+    done
 fi
 # Fcitx writes its own state here, so the folder itself must stay local.
 expect_real_dir "$TEST_HOME/.config/fcitx5"
@@ -141,5 +165,35 @@ if [[ "$EXPECTED_PLATFORM" == "arch" ]]; then
     expect_link "$OLD_HOME/.local/share/fcitx5/themes/nordic/theme.conf" "$MODULES/fcitx5/files-arch/.local/share/fcitx5/themes/nordic/theme.conf"
 fi
 expect_no_backups "$OLD_HOME"
+
+if [[ "$EXPECTED_PLATFORM" == "arch" ]]; then
+    SDDM_HOME="$TEST_ROOT/sddm-home"
+    mkdir -p "$SDDM_HOME"
+    sddm_output="$(install --dry-run --modules sddm --home "$SDDM_HOME")"
+    if ! grep -Eq 'would run: (sudo )?install -d -m 0755 /usr/share/sddm/themes/nord-mountains|Nord SDDM theme is up to date|SDDM is not installed' <<<"$sddm_output"; then
+        fail "Unexpected SDDM dry run output: $sddm_output"
+    fi
+    if [[ -n "$(find "$SDDM_HOME" -mindepth 1 -print -quit)" ]]; then
+        fail "SDDM dry run changed the home directory"
+    fi
+
+    # A changed theme copy forces the install branch; sudo and install must not run in a dry run.
+    sddm_copy="$TEST_ROOT/sddm-module"
+    sddm_bin="$TEST_ROOT/sddm-bin"
+    cp -RL "$MODULES/sddm" "$sddm_copy"
+    echo changed >>"$sddm_copy/nord/Main.qml"
+    mkdir -p "$sddm_bin"
+    printf '#!/usr/bin/env bash\nexit 0\n' >"$sddm_bin/sddm"
+    printf '#!/usr/bin/env bash\necho "unexpected call: $0" >&2\nexit 1\n' >"$sddm_bin/sudo"
+    cp "$sddm_bin/sudo" "$sddm_bin/install"
+    chmod +x "$sddm_bin"/*
+    sddm_output="$(DRY_RUN=1 MODULE_DIR="$sddm_copy" PATH="$sddm_bin:$PATH" bash "$MODULES/sddm/steps/10-theme.sh")"
+    for expected in \
+        "install -d -m 0755 /usr/share/sddm/themes/nord-mountains" \
+        "install -m 0644 $sddm_copy/nord/Main.qml $sddm_copy/nord/metadata.desktop $sddm_copy/nord/background.png /usr/share/sddm/themes/nord-mountains/" \
+        "install -D -m 0644 $sddm_copy/zz-dotfiles-theme.conf /etc/sddm.conf.d/zz-dotfiles-theme.conf"; do
+        grep -Eq "^would run: (sudo )?$expected\$" <<<"$sddm_output" || fail "Missing SDDM dry run command: $expected"
+    done
+fi
 
 echo "$EXPECTED_PLATFORM install smoke test passed"

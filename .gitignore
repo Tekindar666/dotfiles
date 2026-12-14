@@ -46,6 +46,10 @@ temp/
 # Tmux plugins (managed by TPM)
 modules/tmux/files/.config/tmux/plugins/
 
+# AGS generated types and dependencies
+modules/ags/files/.config/ags/@girs/
+modules/ags/files/.config/ags/node_modules/
+
 # Playwright MCP output
 .playwright-mcp/
 

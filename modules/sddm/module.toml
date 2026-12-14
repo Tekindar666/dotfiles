@@ -1,0 +1,2 @@
+description = "Nord SDDM login theme (installs into /usr and /etc with sudo)"
+platforms = ["arch"]
