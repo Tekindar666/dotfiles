@@ -1,0 +1,5 @@
+description = "mise runtime version manager (node, go, rust, python)"
+
+[packages]
+brew = ["mise"]
+pacman = ["mise"]

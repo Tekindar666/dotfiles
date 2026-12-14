@@ -8,7 +8,6 @@ fi
 
 if command -v brew >/dev/null 2>&1; then
     export BREW_PREFIX="$(brew --prefix)"
-    export PATH="$BREW_PREFIX/opt/node@22/bin:$PATH"
     export PATH="$BREW_PREFIX/opt/openjdk@17/bin:$PATH"
     export CPPFLAGS="-I$BREW_PREFIX/opt/openjdk@17/include"
 

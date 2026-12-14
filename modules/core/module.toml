@@ -1,9 +1,9 @@
 description = "Base command-line tools and fonts"
 
 [packages]
-brew = ["bat", "fd", "fzf", "gh", "jq", "node@22", "openjdk@17", "pnpm", "ripgrep", "tree"]
+brew = ["bat", "fd", "fzf", "gh", "jq", "openjdk@17", "pnpm", "ripgrep", "tree"]
 cask = ["font-jetbrains-mono-nerd-font"]
 pacman = [
-  "base-devel", "bat", "fd", "fzf", "git", "github-cli", "jq", "nodejs-lts-jod", "noto-fonts-cjk",
+  "base-devel", "bat", "fd", "fzf", "git", "github-cli", "jq", "noto-fonts-cjk",
   "noto-fonts-emoji", "pnpm", "ripgrep", "tree", "ttf-jetbrains-mono-nerd", "unzip", "wl-clipboard",
 ]
