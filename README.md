@@ -1,14 +1,6 @@
 # Dotfiles
 
-Shared configuration for macOS and Arch Linux.
-
-## Branches
-
-- **main** — active cross-platform configuration
-- **macos** — historical macOS snapshot
-- **hyprland** — historical Hyprland snapshot retained for reference; active desktop configuration lives in the Arch-only modules on `main`
-
-New work belongs on `main`. The historical branches are retained for reference.
+A monorepo for all my trackable configs
 
 ## Tracked configuration
 
@@ -34,8 +26,6 @@ mise sets the default runtime versions in `~/.config/mise/config.toml`; the `mis
 `mise install`, and Zsh runs `mise activate zsh` when mise is installed. `mise use -g node@24` updates the
 tracked file. Projects pin their own versions with a `mise.toml`. Installs, caches, and trust
 decisions stay outside the repo.
-
-Karabiner, OpenCode, Zed, and Claude configuration are managed outside this public repository. Pi credentials and runtime state remain machine-local.
 
 ## Install
 
@@ -179,12 +169,6 @@ tests/run-local.sh
 
 It runs `gofmt`, `go vet`, and `go test` in `tui/`, the sandbox tests, the bootstrap smoke test (release download and Go fallback with a temporary `HOME`, under Bash 3.2 when available), the Rime step test (with a stub `git`), and the install smoke test with a temporary home. On macOS it also runs the Arch smoke test in Docker when Docker is running.
 
-## Pi
-
-The Neovim bridge is no longer loaded by this configuration. Restart Pi to unload it from existing sessions.
-
-To migrate only Pi without reinstalling terminal or system packages, run `./install.sh --pi-only`. Inside an existing Linux Docker sandbox with the development tools already installed, use `./install.sh --sandbox-only` for a reduced, separate Pi profile. This does not install Docker or create a VM. See [Pi setup and validation](docs/pi.md). Credentials, sessions, and installed packages are not copied into this repository.
-
 ## Rime
 
 The `rime` module requires `fcitx5` and installs `fcitx5-rime` on Arch. Its step clones
@@ -207,27 +191,6 @@ Then redeploy Rime.
 On macOS, Fcitx5 is not in Homebrew. Download the Rime edition `Fcitx5-Rime.zip` from
 [fcitx5-macos-installer releases](https://github.com/fcitx-contrib/fcitx5-macos-installer/releases)
 and install it by hand. The step prints this note while `/Library/Input Methods/Fcitx5.app` is missing.
-
-## Tmux navigation
-
-The prefix is **Ctrl-A**:
-
-- **prefix+s**: tmux-fzf session switcher (includes open Workmux sessions).
-- **prefix+F**: full tmux-fzf menu for sessions, windows, panes, and other actions.
-- **prefix+b**: toggle the Workmux agent sidebar across all sessions.
-
-The picker uses the Nord/cyan theme, a 70% × 45% popup, and hidden previews.
-Workmux owns worktree creation/opening; the picker navigates existing sessions.
-Reload tmux configuration with **prefix+r** after changes.
-
-## Workmux
-
-Global defaults live in `modules/workmux/files/.config/workmux/config.yaml`, symlinked to
-`~/.config/workmux/config.yaml` through the configuration directory. Pi is the default agent.
-Keep project-specific hooks, file operations, and pane layouts in each repository's
-`.workmux.yaml` (`workmux init` creates it).
-
-Existing Worktrunk installations and worktrees are not removed by the installer.
 
 ## Zsh layout
 
@@ -256,7 +219,3 @@ These are static copies, not an automatic sync with Oil or Yazi.
 lsd colors each icon together with its filename, rather than coloring icons separately.
 Run `lsd` directly; no `ls` alias is installed.
 
-## Notes
-
-- Credentials and environment variables belong in `~/.env`, which is not tracked.
-- Local application state should not be added to this repository.
