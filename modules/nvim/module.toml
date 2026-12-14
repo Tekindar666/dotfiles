@@ -1,0 +1,5 @@
+description = "Neovim (LazyVim) configuration"
+
+[packages]
+brew = ["neovim"]
+pacman = ["neovim"]

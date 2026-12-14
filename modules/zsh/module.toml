@@ -1,0 +1,5 @@
+description = "Zsh shell configuration"
+
+[packages]
+brew = ["zoxide", "zsh-autosuggestions", "zsh-syntax-highlighting"]
+pacman = ["zsh", "zoxide", "zsh-autosuggestions", "zsh-syntax-highlighting"]

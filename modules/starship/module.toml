@@ -1,0 +1,5 @@
+description = "Starship prompt"
+
+[packages]
+brew = ["starship"]
+pacman = ["starship"]

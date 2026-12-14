@@ -35,24 +35,98 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-The installer:
+`install.sh` needs [Go](https://go.dev/dl/). It builds the `dotfiles` TUI from `tui/` into a
+temporary folder, runs it from your current directory with `--repo <this checkout>`, passes every
+argument through, and deletes the binary afterwards. The TUI lists the
+modules with their package and link status. Space turns a module on or off, enter shows the plan,
+and confirming quits the TUI and applies the plan in the normal terminal, so `sudo` and pacman
+prompts work.
 
-1. Detects macOS or Arch Linux.
-2. Installs packages with Homebrew or pacman.
-3. Symlinks tracked configuration into `$HOME`.
-4. Selects the matching Zsh entrypoint.
-5. Installs Tmux Plugin Manager when missing.
-
-Arch installation performs a full system upgrade with `pacman -Syu` to avoid an unsupported partial upgrade.
-Install `workmux-bin` from the AUR separately on Arch; the macOS installer installs Workmux through Homebrew.
-
-To link configuration without installing packages:
+The same tool has a non-interactive CLI:
 
 ```bash
-./install.sh --skip-packages
+./install.sh plan                          # print package commands, link actions, and steps
+./install.sh apply                         # print the plan, ask, then apply
+./install.sh apply --dry-run               # print the plan, run steps with DRY_RUN=1, change nothing
+./install.sh apply --yes --modules zsh,nvim
+./install.sh apply --yes --modules all --skip-packages --home /tmp/test-home
 ```
 
-Existing regular files or directories are moved to timestamped backups before linking.
+- `--modules a,b|all` replaces the picked modules for this run (`all` = every module for this platform).
+  Without it, the picks saved in `~/.config/dotfiles/state.toml` are used. On the first run, modules
+  that already have links into this checkout are preselected.
+- `--home DIR` links into `DIR` instead of `$HOME`; `--skip-packages` skips package installs.
+- Apply runs packages, then links, then steps, then saves the picks. It stops at the first error.
+
+`--pi-only` and `--sandbox-only` stay plain Bash and don't need Go; see [Pi](#pi).
+
+### Packages
+
+- macOS: installs Homebrew when missing, then `brew install` missing formulae and
+  `brew install --cask` missing casks.
+- Arch: `sudo pacman -Syu --needed <packages>` (a full upgrade avoids an unsupported partial
+  upgrade). AUR packages use `yay -S --needed`; `yay-bin` is bootstrapped from the AUR when missing.
+- Packages always track the latest version and are never uninstalled.
+
+### Links
+
+Every planned link target is in one of these states:
+
+| state | meaning | action |
+|---|---|---|
+| ok | already links to the module file | nothing |
+| missing | nothing there | link |
+| old | links somewhere else in this checkout (for example the pre-module layout) | repoint, no backup |
+| conflict | a real file or folder, or a link outside this checkout | move to `<path>.backup.<timestamp>`, then link |
+
+If a parent folder is an old link into this checkout, it is replaced with a real folder first.
+Turning a module off removes only its links that point into this checkout.
+
+## Modules
+
+```text
+install.sh
+tui/                    # Go TUI and CLI (binary: dotfiles)
+modules/<name>/
+  module.toml
+  files/                # linked into $HOME on every platform
+  files-macos/          # linked only on macOS
+  files-arch/           # linked only on Arch
+  steps/*.sh            # extra work, run in name order after linking
+```
+
+`core` is always on. Current modules: core, zsh, git, nvim, tmux, lazygit, starship, lsd,
+fastfetch, ghostty, kitty, zed, gh-dash, workmux, pi, fcitx5.
+
+`module.toml` (every field is optional):
+
+```toml
+description = "Lazygit terminal UI for Git"
+platforms   = ["macos", "arch"]   # omit for both
+requires    = ["git"]             # turning this module on also turns these on
+link        = "dirs"              # default; or "files"
+
+[packages]
+brew   = ["lazygit"]
+cask   = []
+pacman = ["lazygit"]
+aur    = []
+
+[[extra_link]]                    # link the same source to a second place
+source   = "files/.config/lazygit/config.yml"                  # relative to the module
+target   = "Library/Application Support/lazygit/config.yml"    # relative to home
+platform = "macos"                                             # optional
+```
+
+- `link = "dirs"` links each entry as a whole, but walks into the container folders `.config`,
+  `.local/share`, and `.pi/agent` (and their parents). So `files/.config/nvim` links
+  `~/.config/nvim`, and `files/.pi/agent/skills` links `~/.pi/agent/skills`.
+- `link = "files"` creates real folders and links each file. Use it for apps that write
+  state beside their configuration (Git, Fcitx5).
+- Two sources for the same target, or a target inside another target, is an error.
+- Steps run with `bash` after all links, required modules first. They get `DOTFILES_DIR`,
+  `MODULE_DIR`, `PLATFORM`, `DRY_RUN=1|0`, and `HOME`. They must be idempotent and change
+  nothing when `DRY_RUN=1`.
 
 ## Tests
 
@@ -62,7 +136,7 @@ There is no CI. Run the tests locally before merging installer changes:
 tests/run-local.sh
 ```
 
-It runs the sandbox tests and the install smoke test with a temporary `$HOME`. On macOS it also runs the Arch smoke test in Docker when Docker is running.
+It runs `gofmt`, `go vet`, and `go test` in `tui/`, the sandbox tests, and the install smoke test with a temporary home. On macOS it also runs the Arch smoke test in Docker when Docker is running.
 
 ## Pi
 
@@ -84,7 +158,7 @@ Reload tmux configuration with **prefix+r** after changes.
 
 ## Workmux
 
-Global defaults live in `.config/workmux/config.yaml`, symlinked to
+Global defaults live in `modules/workmux/files/.config/workmux/config.yaml`, symlinked to
 `~/.config/workmux/config.yaml` through the configuration directory. Pi is the default agent.
 Keep project-specific hooks, file operations, and pane layouts in each repository's
 `.workmux.yaml` (`workmux init` creates it).
@@ -94,22 +168,22 @@ Existing Worktrunk installations and worktrees are not removed by the installer.
 ## Zsh layout
 
 ```text
-.config/zsh/
-├── entrypoints/
-│   ├── arch.zsh
-│   └── macos.zsh
-├── platform/
-│   ├── arch.zsh
-│   └── macos.zsh
-├── shared.zsh
-└── shared modules
+modules/zsh/
+├── files/.config/zsh/
+│   ├── platform/
+│   │   ├── arch.zsh
+│   │   └── macos.zsh
+│   ├── shared.zsh
+│   └── shared modules
+├── files-arch/.zshrc
+└── files-macos/.zshrc
 ```
 
-The installer links the correct entrypoint to `~/.zshrc`; shell startup does not need to detect the operating system.
+The installer links the platform's `.zshrc` to `~/.zshrc`; shell startup does not need to detect the operating system.
 
 ## lsd
 
-Configuration lives in `.config/lsd`, symlinked to `~/.config/lsd` by the installer.
+Configuration lives in `modules/lsd/files/.config/lsd`, symlinked to `~/.config/lsd` by the installer.
 `colors.yaml` styles metadata; Zsh loads `ls-colors` for file-type colors.
 `icons.yaml` uses the Nordic icon mappings from the local Yazi theme, with folder
 mappings taking priority where lsd cannot distinguish a file name from a directory name.

@@ -44,7 +44,7 @@ temp/
 .zsh_sessions/
 
 # Tmux plugins (managed by TPM)
-.config/tmux/plugins/
+modules/tmux/files/.config/tmux/plugins/
 
 # Playwright MCP output
 .playwright-mcp/
@@ -56,20 +56,20 @@ temp/
 /pi/
 
 # Pi credentials and machine-local state
-.pi/agent/auth.json
-.pi/agent/models.json
-.pi/agent/learner-profile.json
-.pi/agent/mcp-cache.json
-.pi/agent/mcp-oauth/
-.pi/agent/mcp-onboarding.json
-.pi/agent/trust.json
-.pi/agent/bin/
-.pi/agent/git/
-.pi/agent/npm/
-.pi/agent/powerline-footer/
-.pi/agent/sessions/
-.pi/agent/workers/
-.pi/agent/delegation-*/
+modules/pi/files/.pi/agent/auth.json
+modules/pi/files/.pi/agent/models.json
+modules/pi/files/.pi/agent/learner-profile.json
+modules/pi/files/.pi/agent/mcp-cache.json
+modules/pi/files/.pi/agent/mcp-oauth/
+modules/pi/files/.pi/agent/mcp-onboarding.json
+modules/pi/files/.pi/agent/trust.json
+modules/pi/files/.pi/agent/bin/
+modules/pi/files/.pi/agent/git/
+modules/pi/files/.pi/agent/npm/
+modules/pi/files/.pi/agent/powerline-footer/
+modules/pi/files/.pi/agent/sessions/
+modules/pi/files/.pi/agent/workers/
+modules/pi/files/.pi/agent/delegation-*/
 
 # Homebrew
 Brewfile.lock.json

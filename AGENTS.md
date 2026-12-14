@@ -8,10 +8,20 @@
 
 ## Structure
 
-- `.config/` — shared terminal and CLI application configuration
-- `.config/zsh/entrypoints/` — installer-selected Zsh entrypoints
-- `.config/zsh/platform/` — platform-specific shell paths
-- `install.sh` — Homebrew/pacman bootstrap, symlinks, and TPM
+- `modules/<name>/` — one module per app: `module.toml`, `files/`, `files-macos/`, `files-arch/`, `steps/*.sh`
+- `modules/zsh/files-<platform>/.zshrc` — platform Zsh entrypoints; `modules/zsh/files/.config/zsh/platform/` — platform shell paths
+- `modules/pi/sandbox/` — Pi sandbox image and Codex proxy kit
+- `tui/` — Go TUI and CLI (`dotfiles`): module selection, packages, links, steps
+- `install.sh` — runs the TUI with Go; `--pi-only` and `--sandbox-only` stay plain Bash
+- `tests/run-local.sh` — Go checks, sandbox tests, and the install smoke test
+
+## Module conventions
+
+- Put files under `files/` with their path relative to `$HOME`; use `files-macos/` or `files-arch/` only for platform differences.
+- Prefer `link = "dirs"`; use `link = "files"` when the app writes local state beside its config.
+- Packages go in `module.toml`, not in `install.sh`; list only what the module needs.
+- Non-link work goes in idempotent `steps/*.sh` that honor `DRY_RUN=1`.
+- Test installs only with a temporary home (`--home "$(mktemp -d)"`).
 
 ## Rules
 

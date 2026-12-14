@@ -1,0 +1,6 @@
+description = "Git configuration and global ignore"
+link = "files"
+
+[packages]
+brew = ["git-delta", "git-lfs"]
+pacman = ["git-delta"]

@@ -5,7 +5,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 
-const aliases = path.resolve(".config/zsh/aliases.zsh");
+const aliases = path.resolve("modules/zsh/files/.config/zsh/aliases.zsh");
 
 test("pi-sandbox creates once, reuses by path, and stops on failures", () => {
     // pi-sandbox resolves symlinks; macOS tmpdir is under the /var -> /private/var link.

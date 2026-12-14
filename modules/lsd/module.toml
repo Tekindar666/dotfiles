@@ -1,0 +1,5 @@
+description = "lsd, a modern ls"
+
+[packages]
+brew = ["lsd"]
+pacman = ["lsd"]

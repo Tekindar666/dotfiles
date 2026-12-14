@@ -1,6 +1,6 @@
 # Pi configuration
 
-Personal Pi configuration lives in `.pi/agent/`; `.pi/web-search.json` disables the web search curator. This is a cleaned snapshot from the private `pi-config` repository, not an import of its history. Former-company integrations, skills, the QA prompt, and the inactive learner profile are excluded.
+Personal Pi configuration lives in the `pi` module: `modules/pi/files/.pi/agent/`; `modules/pi/files/.pi/web-search.json` disables the web search curator. This is a cleaned snapshot from the private `pi-config` repository, not an import of its history. Former-company integrations, skills, the QA prompt, and the inactive learner profile are excluded.
 
 ## Install or migrate
 
@@ -10,7 +10,7 @@ Install the Pi CLI separately (see <https://pi.dev>), then run:
 ./install.sh --pi-only
 ```
 
-The normal dotfiles installer also installs these links. `--pi-only` skips system packages, terminal configuration, and TPM. It links individual configuration files and resource directories into `~/.pi`, and the global Git ignore into `${XDG_CONFIG_HOME:-~/.config}/git/ignore`. Existing regular files/directories get timestamped backups; existing symlinks are repointed. Retired `APPEND_SYSTEM.md` and `subagents.json` links are removed only when owned by this checkout or the previous linked agent directory. Local files and unrelated links remain untouched.
+The `pi` module of the normal installer creates the same Pi links (the global Git ignore comes from the `git` module). `--pi-only` skips system packages, terminal configuration, and TPM. It links individual configuration files and resource directories into `~/.pi`, and the global Git ignore into `${XDG_CONFIG_HOME:-~/.config}/git/ignore`. Existing regular files/directories get timestamped backups; existing symlinks are repointed. Retired `APPEND_SYSTEM.md` and `subagents.json` links are removed only when owned by this checkout or the previous linked agent directory. Local files and unrelated links remain untouched.
 
 Credentials, sessions, trust decisions, installed packages, and other runtime state remain local. Existing installed packages are not deleted, but only configured packages are loaded. Pi restores missing configured packages using `pnpm`; authenticate using `/login` on a new machine. MCP credentials remain machine-local.
 
@@ -43,7 +43,7 @@ Personal MCP configuration is not linked, and built-in MCP is disabled by defaul
 
 Keep Neovim, tmux, and authenticated Git operations on the homelab host. Share only the project checkout with the sandbox; run Pi, project commands, tests, and preview servers inside. Disable SSH-agent forwarding in the host's Docker Sandbox configuration, and do not share host sockets, credential directories, or project secrets. This flag cannot enforce those host-side boundaries. Git is available inside for inspecting changes, but host-only Git authentication does not prevent the agent from modifying a shared `.git` directory.
 
-Provider authentication and preview port publishing are not configured by this mode. Do not bake credentials into an image. Any credentials placed inside the VM are readable there. See the [Codex host-side proxy experiment](../sandbox/README.md) for the kit, account-claim helper, and live verification steps. Its offline checks pass; real proxy requests and refresh still require verification.
+Provider authentication and preview port publishing are not configured by this mode. Do not bake credentials into an image. Any credentials placed inside the VM are readable there. See the [Codex host-side proxy experiment](../modules/pi/sandbox/README.md) for the kit, account-claim helper, and live verification steps. Its offline checks pass; real proxy requests and refresh still require verification.
 
 Validate the installer without running Docker or authenticating:
 

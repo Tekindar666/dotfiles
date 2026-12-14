@@ -1,0 +1,5 @@
+description = "Ghostty terminal"
+
+[packages]
+cask = ["ghostty"]
+pacman = ["ghostty"]

@@ -38,7 +38,7 @@ test("sandbox setup links only the selected configuration without installing too
     succeeds(result);
     assert.match(result.stdout, /PI_CODING_AGENT_DIR=/);
     const settings = JSON.parse(fs.readFileSync(path.join(f.agent, "settings.json"), "utf8"));
-    const shared = JSON.parse(fs.readFileSync(path.join(root, ".pi/agent/settings.json"), "utf8"));
+    const shared = JSON.parse(fs.readFileSync(path.join(root, "modules/pi/files/.pi/agent/settings.json"), "utf8"));
     assert.equal(settings.defaultModel, shared.defaultModel);
     assert.deepEqual(settings.packages, shared.packages);
     assert.deepEqual(settings.extensions, ["-builtin:mcp"]);
@@ -109,7 +109,7 @@ test("unsupported platforms and conflicting flags fail before changing HOME", (t
 test("sandbox setup refuses resource-directory symlinks", (t) => {
     const f = fixture(t);
     fs.mkdirSync(f.agent, { recursive: true });
-    fs.symlinkSync(path.join(root, ".pi/agent/extensions"), path.join(f.agent, "extensions"));
+    fs.symlinkSync(path.join(root, "modules/pi/files/.pi/agent/extensions"), path.join(f.agent, "extensions"));
     const result = f.run("--sandbox-only");
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Refusing to modify linked sandbox directory/);
@@ -150,7 +150,7 @@ test("pi-only still links the complete personal configuration", (t) => {
     succeeds(f.run("--pi-only"));
     const normal = path.join(f.home, ".pi/agent");
     for (const name of ["settings.json", "mcp.json", "extensions"]) {
-        assert.equal(fs.readlinkSync(path.join(normal, name)), path.join(root, ".pi/agent", name));
+        assert.equal(fs.readlinkSync(path.join(normal, name)), path.join(root, "modules/pi/files/.pi/agent", name));
     }
     assert.ok(!fs.existsSync(f.agent));
 });
