@@ -35,12 +35,20 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-`install.sh` needs [Go](https://go.dev/dl/). It builds the `dotfiles` TUI from `tui/` into a
-temporary folder, runs it from your current directory with `--repo <this checkout>`, passes every
-argument through, and deletes the binary afterwards. The TUI lists the
+A bare macOS or Arch machine needs only `git`, `bash`, and `curl`. `install.sh` downloads the
+`dotfiles` binary for your OS and CPU from the latest GitHub release to
+`~/.local/share/dotfiles/bin/dotfiles`, then runs it from your current directory with
+`--repo <this checkout>` and passes every argument through. The TUI lists the
 modules with their package and link status. Space turns a module on or off, enter shows the plan,
 and confirming quits the TUI and applies the plan in the normal terminal, so `sudo` and pacman
 prompts work.
+
+- If no release is found and [Go](https://go.dev/dl/) is installed, `install.sh` warns and
+  builds `tui/` into a temporary folder instead.
+- `DOTFILES_DEV=1 ./install.sh` always builds `tui/` with Go, so you run your local changes.
+- `DOTFILES_RELEASE_URL=<url>` downloads `<url>/dotfiles_<os>_<arch>` instead of the latest
+  release; `file://` URLs work, which the tests use.
+- `./install.sh --version` prints the binary's version (`dev` for a local build).
 
 The same tool has a non-interactive CLI:
 
@@ -58,7 +66,7 @@ The same tool has a non-interactive CLI:
 - `--home DIR` links into `DIR` instead of `$HOME`; `--skip-packages` skips package installs.
 - Apply runs packages, then links, then steps, then saves the picks. It stops at the first error.
 
-`--pi-only` and `--sandbox-only` stay plain Bash and don't need Go; see [Pi](#pi).
+`--pi-only` and `--sandbox-only` stay plain Bash and don't need Go or the binary; see [Pi](#pi).
 
 ### Packages
 
@@ -86,6 +94,8 @@ Turning a module off removes only its links that point into this checkout.
 
 ```text
 install.sh
+.github/workflows/
+  release.yml           # builds release binaries on v* tags
 tui/                    # Go TUI and CLI (binary: dotfiles)
 modules/<name>/
   module.toml
@@ -128,6 +138,12 @@ platform = "macos"                                             # optional
   `MODULE_DIR`, `PLATFORM`, `DRY_RUN=1|0`, and `HOME`. They must be idempotent and change
   nothing when `DRY_RUN=1`.
 
+## Releases
+
+To release, push a `v*` tag (for example `git tag v0.1.0 && git push origin v0.1.0`).
+`.github/workflows/release.yml` builds `dotfiles_{darwin,linux}_{amd64,arm64}` with the tag as the
+version and uploads them to a new GitHub release with generated notes. There is no other workflow.
+
 ## Tests
 
 There is no CI. Run the tests locally before merging installer changes:
@@ -136,7 +152,7 @@ There is no CI. Run the tests locally before merging installer changes:
 tests/run-local.sh
 ```
 
-It runs `gofmt`, `go vet`, and `go test` in `tui/`, the sandbox tests, and the install smoke test with a temporary home. On macOS it also runs the Arch smoke test in Docker when Docker is running.
+It runs `gofmt`, `go vet`, and `go test` in `tui/`, the sandbox tests, the bootstrap smoke test (release download and Go fallback with a temporary `HOME`, under Bash 3.2 when available), and the install smoke test with a temporary home. On macOS it also runs the Arch smoke test in Docker when Docker is running.
 
 ## Pi
 

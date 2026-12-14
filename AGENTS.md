@@ -12,8 +12,9 @@
 - `modules/zsh/files-<platform>/.zshrc` — platform Zsh entrypoints; `modules/zsh/files/.config/zsh/platform/` — platform shell paths
 - `modules/pi/sandbox/` — Pi sandbox image and Codex proxy kit
 - `tui/` — Go TUI and CLI (`dotfiles`): module selection, packages, links, steps
-- `install.sh` — runs the TUI with Go; `--pi-only` and `--sandbox-only` stay plain Bash
-- `tests/run-local.sh` — Go checks, sandbox tests, and the install smoke test
+- `install.sh` — downloads the release binary (or builds with Go) and runs it; `--pi-only` and `--sandbox-only` stay plain Bash
+- `.github/workflows/release.yml` — on `v*` tags, builds `dotfiles_{darwin,linux}_{amd64,arm64}` and uploads them to a GitHub release
+- `tests/run-local.sh` — Go checks, sandbox tests, the bootstrap smoke test, and the install smoke test
 
 ## Module conventions
 
