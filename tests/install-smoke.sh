@@ -31,9 +31,11 @@ DRY_HOME="$TEST_ROOT/dry"
 OLD_HOME="$TEST_ROOT/old"
 mkdir -p "$TEST_HOME" "$DRY_HOME" "$OLD_HOME"
 
-# HOME stays real so `go run` keeps its module cache; the installer gets --home instead.
+# HOME stays real so Go keeps its module cache, and DOTFILES_DEV=1 builds tui/ instead of
+# downloading a release into the real home; the installer gets --home instead.
+command -v go &>/dev/null || { echo "Go is required for the install smoke test" >&2; exit 1; }
 install() {
-    "$REPO_DIR/install.sh" apply --skip-packages "$@"
+    DOTFILES_DEV=1 "$REPO_DIR/install.sh" apply --skip-packages "$@"
 }
 
 fail() {

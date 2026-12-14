@@ -18,12 +18,16 @@ const usage = `Usage:
   dotfiles [--home DIR] [--repo DIR] [--skip-packages]          interactive TUI
   dotfiles plan  [--modules a,b|all] [--home DIR] [--repo DIR] [--skip-packages]
   dotfiles apply [--dry-run | --yes] [--modules a,b|all] [--home DIR] [--repo DIR] [--skip-packages]
+  dotfiles --version                                          print the version and exit
 
 Flags:
 `
 
+var version = "dev"
+
 type options struct {
 	command      string
+	version      bool
 	home         string
 	repo         string
 	modules      string
@@ -57,6 +61,7 @@ func parse(args []string) (options, error) {
 	fs.BoolVar(&o.skipPackages, "skip-packages", false, "do not install packages")
 	fs.BoolVar(&o.dryRun, "dry-run", false, "apply: print the plan and run steps with DRY_RUN=1")
 	fs.BoolVar(&o.yes, "yes", false, "apply: do not ask for confirmation")
+	fs.BoolVar(&o.version, "version", false, "print the version and exit")
 	// Flags may come before and after the command, e.g. --repo X apply --yes.
 	if err := fs.Parse(args); err != nil {
 		return o, err
@@ -134,6 +139,10 @@ func run(args []string) error {
 	o, err := parse(args)
 	if err != nil {
 		return err
+	}
+	if o.version {
+		fmt.Println(version)
+		return nil
 	}
 	if err := resolvePaths(&o); err != nil {
 		return err
