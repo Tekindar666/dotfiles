@@ -6,3 +6,5 @@ alias sand='nx start sandbox'
 alias se='nx setup environment'
 alias sv='nx setup:vault environment'
 export NX_TUI=false
+
+export PATH="$HOME/.local/bin:$PATH"
