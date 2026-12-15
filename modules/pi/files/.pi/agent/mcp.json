@@ -26,6 +26,14 @@
         "/tmp/pi-playwright-etan"
       ]
     },
+    "gcal": {
+      "url": "https://calendarmcp.googleapis.com/mcp/v1self",
+      "oauth": {
+        "clientId": "459134582442-14s11inur8opp1dcg8kt5ni7gpm8unop.apps.googleusercontent.com",
+        "clientSecret": "!security find-generic-password -s gcal-mcp -w"
+      },
+      "description": "Google Calendar: list, search, create, update events"
+    },
     "opgg": {
       "url": "https://mcp-api.op.gg/mcp",
       "exposure": "codemode",
