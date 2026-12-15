@@ -11,6 +11,7 @@ import (
 
 	"github.com/Tekindar666/dotfiles/tui/internal/module"
 	"github.com/Tekindar666/dotfiles/tui/internal/plan"
+	"github.com/Tekindar666/dotfiles/tui/internal/skill"
 	"github.com/Tekindar666/dotfiles/tui/internal/ui"
 )
 
@@ -18,6 +19,8 @@ const usage = `Usage:
   dotfiles [--home DIR] [--repo DIR] [--skip-packages]          interactive TUI
   dotfiles plan  [--modules a,b|all] [--home DIR] [--repo DIR] [--skip-packages]
   dotfiles apply [--dry-run | --yes] [--modules a,b|all] [--home DIR] [--repo DIR] [--skip-packages]
+  dotfiles skills [--repo DIR]                                list the Pi skills in this repo
+  dotfiles skills rm NAME... [--yes] [--repo DIR]             remove skill folders (left uncommitted)
   dotfiles --version                                          print the version and exit
 
 Flags:
@@ -27,6 +30,7 @@ var version = "dev"
 
 type options struct {
 	command      string
+	args         []string
 	version      bool
 	home         string
 	repo         string
@@ -60,7 +64,7 @@ func parse(args []string) (options, error) {
 	fs.StringVar(&o.modules, "modules", "", "comma-separated modules to pick, or \"all\"")
 	fs.BoolVar(&o.skipPackages, "skip-packages", false, "do not install packages")
 	fs.BoolVar(&o.dryRun, "dry-run", false, "apply: print the plan and run steps with DRY_RUN=1")
-	fs.BoolVar(&o.yes, "yes", false, "apply: do not ask for confirmation")
+	fs.BoolVar(&o.yes, "yes", false, "apply, skills rm: do not ask for confirmation")
 	fs.BoolVar(&o.version, "version", false, "print the version and exit")
 	// Flags may come before and after the command, e.g. --repo X apply --yes.
 	if err := fs.Parse(args); err != nil {
@@ -68,11 +72,14 @@ func parse(args []string) (options, error) {
 	}
 	if rest := fs.Args(); len(rest) > 0 {
 		o.command = rest[0]
-		if err := fs.Parse(rest[1:]); err != nil {
-			return o, err
-		}
-		if fs.NArg() > 0 {
-			return o, fmt.Errorf("unexpected argument %q", fs.Arg(0))
+		for rest = rest[1:]; ; rest = fs.Args()[1:] {
+			if err := fs.Parse(rest); err != nil {
+				return o, err
+			}
+			if fs.NArg() == 0 {
+				break
+			}
+			o.args = append(o.args, fs.Arg(0))
 		}
 	}
 	fs.Visit(func(f *flag.Flag) {
@@ -82,6 +89,11 @@ func parse(args []string) (options, error) {
 	})
 	switch o.command {
 	case "", "plan", "apply":
+		if len(o.args) > 0 {
+			return o, fmt.Errorf("unexpected argument %q", o.args[0])
+		}
+	case "skills":
+		return o, parseSkills(o)
 	default:
 		return o, fmt.Errorf("unknown command %q", o.command)
 	}
@@ -95,6 +107,22 @@ func parse(args []string) (options, error) {
 		return o, errors.New("--modules only works with plan and apply")
 	}
 	return o, nil
+}
+
+func parseSkills(o options) error {
+	switch {
+	case o.modulesSet || o.dryRun:
+		return errors.New("--modules and --dry-run do not work with skills")
+	case len(o.args) == 0:
+		if o.yes {
+			return errors.New("--yes only works with skills rm")
+		}
+	case o.args[0] != "rm":
+		return fmt.Errorf("unknown skills command %q", o.args[0])
+	case len(o.args) == 1:
+		return errors.New("skills rm needs at least one skill name")
+	}
+	return nil
 }
 
 func resolvePaths(o *options) error {
@@ -147,6 +175,9 @@ func run(args []string) error {
 	if err := resolvePaths(&o); err != nil {
 		return err
 	}
+	if o.command == "skills" {
+		return runSkills(o)
+	}
 	platform, err := plan.DetectPlatform()
 	if err != nil {
 		return err
@@ -180,14 +211,51 @@ func run(args []string) error {
 		return nil
 	case o.dryRun:
 		return env.DryRun(p, os.Stdout)
-	case !o.yes && !confirm():
+	case !o.yes && !confirm("Apply this plan?"):
 		return errors.New("aborted")
 	}
 	return env.Apply(p, os.Stdout)
 }
 
-func confirm() bool {
-	fmt.Print("Apply this plan? [y/N] ")
+func runSkills(o options) error {
+	if len(o.args) == 0 {
+		skills, err := skill.List(o.repo)
+		if err != nil {
+			return err
+		}
+		width := 0
+		for _, s := range skills {
+			width = max(width, len(s.Label()))
+		}
+		for _, s := range skills {
+			fmt.Println(strings.TrimRight(fmt.Sprintf("%-*s  %s", width, s.Label(), s.Description), " "))
+		}
+		return nil
+	}
+	names := o.args[1:]
+	skills, err := skill.Check(o.repo, names)
+	if err != nil {
+		return err
+	}
+	for _, s := range skills {
+		fmt.Println("remove " + s.Path)
+	}
+	if !o.yes && !confirm("Remove these skills?") {
+		return errors.New("aborted")
+	}
+	removed, err := skill.Remove(o.repo, names)
+	for _, s := range removed {
+		fmt.Println("==> removed " + s.Path)
+	}
+	if err != nil {
+		return err
+	}
+	fmt.Println("==> left uncommitted; review and commit the removal with git")
+	return nil
+}
+
+func confirm(prompt string) bool {
+	fmt.Print(prompt + " [y/N] ")
 	line, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 	answer := strings.ToLower(strings.TrimSpace(line))
 	return answer == "y" || answer == "yes"
