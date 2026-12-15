@@ -77,6 +77,20 @@ The same tool has a non-interactive CLI:
 
 `--pi-only` and `--sandbox-only` stay plain Bash and don't need Go or the binary; see [Pi](#pi).
 
+### Skills
+
+The Pi skills tracked here live in `modules/pi/files/.pi/agent/skills/<folder>/SKILL.md`. To deprecate
+one, delete it; git history keeps it.
+
+- TUI: press `s` on the modules screen. `d` marks a skill for removal, `enter` asks to remove the
+  marked skills, and `esc` goes back.
+- CLI: `./install.sh skills` lists names and descriptions. `./install.sh skills rm <name>... [--yes]`
+  removes them (a folder name or the `name` from the frontmatter), asking first without `--yes`.
+
+Removal deletes the folders from this checkout and runs no git commands; review and commit it
+yourself. A skill with uncommitted or untracked files is refused, as is any skill when `git status`
+fails. The `skills` folder is one link, so nothing needs relinking.
+
 ### Packages
 
 - macOS: installs Homebrew when missing, then `brew install` missing formulae and

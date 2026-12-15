@@ -10,6 +10,7 @@ import (
 
 	"github.com/Tekindar666/dotfiles/tui/internal/module"
 	"github.com/Tekindar666/dotfiles/tui/internal/plan"
+	"github.com/Tekindar666/dotfiles/tui/internal/skill"
 )
 
 var (
@@ -29,6 +30,8 @@ const (
 	modulesScreen screen = iota
 	planScreen
 	confirmScreen
+	skillsScreen
+	skillsConfirmScreen
 )
 
 type model struct {
@@ -44,6 +47,13 @@ type model struct {
 	height    int
 	err       error
 	confirmed bool
+
+	skills      []skill.Skill
+	skillCursor int
+	marked      map[string]bool
+	skillMsg    string
+	skillFailed bool
+	skillErr    error
 }
 
 // Run shows the TUI and returns the confirmed plan, or ok=false when the user quits.
@@ -92,6 +102,8 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m.updateModules(key)
 		case planScreen:
 			return m.updatePlan(key)
+		case skillsScreen, skillsConfirmScreen:
+			return m.updateSkills(key)
 		case confirmScreen:
 			switch key {
 			case "y":
@@ -131,6 +143,9 @@ func (m *model) updateModules(key string) (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 		m.plan, m.lines, m.scroll, m.screen = p, p.Lines(), 0, planScreen
+	case "s":
+		m.marked, m.skillMsg, m.skillCursor, m.screen = map[string]bool{}, "", 0, skillsScreen
+		m.loadSkills()
 	}
 	return m, nil
 }
@@ -160,6 +175,8 @@ func (m *model) View() tea.View {
 	switch m.screen {
 	case modulesScreen:
 		m.viewModules(&b)
+	case skillsScreen, skillsConfirmScreen:
+		m.viewSkills(&b)
 	default:
 		m.viewPlan(&b)
 	}
@@ -197,7 +214,7 @@ func (m *model) viewModules(b *strings.Builder) {
 	if m.err != nil {
 		b.WriteString("\n" + red.Render("error: "+m.err.Error()) + "\n")
 	}
-	b.WriteString("\n" + dim.Render("space toggle · enter plan · q quit") + "\n")
+	b.WriteString("\n" + dim.Render("space toggle · enter plan · s skills · q quit") + "\n")
 }
 
 func (m *model) checkbox(mod *module.Module) (string, string) {
