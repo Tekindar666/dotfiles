@@ -1,0 +1,6 @@
+description = "Worktrunk git worktree manager (wt)"
+link = "files"
+
+[packages]
+brew = ["worktrunk"]
+pacman = ["worktrunk"]

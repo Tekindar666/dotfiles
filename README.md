@@ -23,6 +23,7 @@ New work belongs on `main`. The historical branches are retained for reference.
 - lsd (Nordic colors and file icons matched to Oil/Yazi)
 - Git
 - Workmux
+- Worktrunk (`wt`; a user `pre-start` hook runs a repo's `./setup.sh <main worktree>` when present)
 - mise (Node.js, Go, Rust, and Python versions; see below)
 - Pi (personal settings, skills, extensions, and theme)
 - Hyprland desktop on Arch: Hyprland, Hyprpaper, AGS, Vicinae, and the Nord SDDM theme (see [Hyprland desktop](docs/hyprland.md))
@@ -115,7 +116,7 @@ modules/<name>/
 ```
 
 `core` is always on. Current modules: core, zsh, git, nvim, tmux, lazygit, starship, lsd,
-fastfetch, ghostty, kitty, zed, gh-dash, workmux, mise, pi, fcitx5, rime, handy, and the Arch-only desktop
+fastfetch, ghostty, kitty, zed, gh-dash, workmux, worktrunk, mise, pi, fcitx5, rime, handy, and the Arch-only desktop
 modules hyprland, ags, vicinae, and sddm.
 
 `module.toml` (every field is optional):

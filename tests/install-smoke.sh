@@ -111,7 +111,7 @@ install --yes --modules "$apply_modules" --home "$TEST_HOME"
 for module_dir in "$MODULES"/*/; do
     name="$(basename "$module_dir")"
     case "$name" in
-        git | fcitx5) continue ;;
+        git | fcitx5 | worktrunk) continue ;;
     esac
     available "$name" || continue
     for source in "$module_dir"files/.config/*; do
@@ -124,6 +124,8 @@ expect_link "$TEST_HOME/.zshrc" "$MODULES/zsh/files-$EXPECTED_PLATFORM/.zshrc"
 expect_link "$TEST_HOME/.gitconfig" "$MODULES/git/files/.gitconfig"
 expect_link "$TEST_HOME/.config/git/ignore" "$MODULES/git/files/.config/git/ignore"
 expect_real_dir "$TEST_HOME/.config/git"
+expect_link "$TEST_HOME/.config/worktrunk/config.toml" "$MODULES/worktrunk/files/.config/worktrunk/config.toml"
+expect_real_dir "$TEST_HOME/.config/worktrunk"
 expect_link "$TEST_HOME/.pi/agent/settings.json" "$MODULES/pi/files/.pi/agent/settings.json"
 expect_link "$TEST_HOME/.pi/agent/skills" "$MODULES/pi/files/.pi/agent/skills"
 expect_link "$TEST_HOME/.pi/web-search.json" "$MODULES/pi/files/.pi/web-search.json"
