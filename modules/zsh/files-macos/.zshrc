@@ -8,3 +8,4 @@ alias sv='nx setup:vault environment'
 export NX_TUI=false
 
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
