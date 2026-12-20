@@ -29,7 +29,7 @@ Once one chunk is selected, resolve its specific design questions and blurry req
 
 Keep track of which decisions depend on others, but do not present an exhaustive decision tree or questionnaire.
 
-- Ask one question per reply, without hiding several independent questions in it.
+- Ask about one decision per reply, with as many questions as it needs. Don't mix in questions about other decisions.
 - Only ask if the answer could change this chunk's scope or next implementation step, or expose a relevant correctness, security, or costly-to-reverse risk.
 - Start with the highest-impact unresolved decision whose prerequisites are known.
 - Let Ed propose an answer before offering yours. Do not phrase questions so that a simple yes accepts your preferred design.
