@@ -43,7 +43,7 @@ Personal MCP configuration is not linked, and built-in MCP is disabled by defaul
 
 Keep Neovim, tmux, and authenticated Git operations on the homelab host. Share only the project checkout with the sandbox; run Pi, project commands, tests, and preview servers inside. Disable SSH-agent forwarding in the host's Docker Sandbox configuration, and do not share host sockets, credential directories, or project secrets. This flag cannot enforce those host-side boundaries. Git is available inside for inspecting changes, but host-only Git authentication does not prevent the agent from modifying a shared `.git` directory.
 
-Provider authentication and preview port publishing are not configured by this mode. Do not bake credentials into an image. Any credentials placed inside the VM are readable there. See the [Codex host-side proxy experiment](../modules/pi/sandbox/README.md) for the kit, account-claim helper, and live verification steps. Its offline checks pass; real proxy requests and refresh still require verification.
+Provider authentication and preview port publishing are not configured by this mode. Do not bake credentials into an image. Any credentials placed inside the VM are readable there. See the [workers sandbox setup](../modules/pi/sandbox/README.md) for the Orchestrator workers sandbox, where you log in to Pi manually inside the VM.
 
 Validate the installer without running Docker or authenticating:
 
