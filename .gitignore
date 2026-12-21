@@ -75,6 +75,9 @@ modules/pi/files/.pi/agent/sessions/
 modules/pi/files/.pi/agent/workers/
 modules/pi/files/.pi/agent/delegation-*/
 
+# Zed rules library database
+modules/zed/files/.config/zed/prompts/
+
 # mise local overrides
 modules/mise/files/.config/mise/*.local.toml
 
