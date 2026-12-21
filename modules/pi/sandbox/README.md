@@ -47,7 +47,16 @@ sbx exec pi-workers bash -lc 'cd ~/dotfiles && git fetch && git reset --hard ori
 
 Update Pi itself with `sbx exec pi-workers bash -lc 'npm install --global --ignore-scripts @earendil-works/pi-coding-agent'`. Both updates survive restarts but not `sbx rm`.
 
-Untested: Pi's Anthropic login inside the VM, Git worktrees through the shared folder, and `sbx exec` inside rex tabs. Dependencies installed on macOS, such as native Node modules, may not run in the Linux VM; installing them from inside the VM can break them for the host.
+Dependencies in a worker's worktree are installed only inside the VM, by the worker. Native packages built there don't run on macOS, and host-built ones don't run in the VM, so a repo's `setup.sh` must not install dependencies. Your main checkout keeps its own host install. To try a worker's result, run it inside the VM, listening on `0.0.0.0`, and publish its port:
+
+```bash
+sbx exec -w "$dir" pi-workers bash -lc 'pnpm dev --host 0.0.0.0'
+sbx port publish pi-workers 3000:3000  # from another terminal; host:sandbox
+```
+
+Installs inside the VM write through the shared folder, which is slower than a local disk.
+
+Untested: Pi's Anthropic login inside the VM, Git worktrees through the shared folder, and `sbx exec` inside rex tabs.
 
 ## References
 
