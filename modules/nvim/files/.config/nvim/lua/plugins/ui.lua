@@ -47,35 +47,20 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       local colors = {
-        blue = "#88c0d0",
-        green = "#a3be8c",
-        purple = "#b48ead",
         dim = "#4c566a",
         fg = "#d8dee9",
         bg = "NONE",
       }
 
+      local text = { fg = colors.fg, bg = colors.bg, gui = "italic" }
+
       local tmux_theme = {
-        normal = {
-          a = { fg = colors.purple, bg = colors.bg, gui = "bold" },
-          b = { fg = colors.green, bg = colors.bg },
-          c = { fg = colors.fg, bg = colors.bg },
-          x = { fg = colors.fg, bg = colors.bg },
-          y = { fg = colors.fg, bg = colors.bg },
-          z = { fg = colors.purple, bg = colors.bg },
-        },
-        insert = {
-          a = { fg = colors.green, bg = colors.bg, gui = "bold" },
-        },
-        visual = {
-          a = { fg = colors.purple, bg = colors.bg, gui = "bold" },
-        },
-        command = {
-          a = { fg = "#ebcb8b", bg = colors.bg, gui = "bold" },
-        },
-        terminal = {
-          a = { fg = colors.blue, bg = colors.bg, gui = "bold" },
-        },
+        normal = { a = text, b = text, c = text, x = text, y = text, z = text },
+        insert = { a = text },
+        visual = { a = text },
+        replace = { a = text },
+        command = { a = text },
+        terminal = { a = text },
         inactive = {
           a = { fg = colors.dim, bg = colors.bg },
           b = { fg = colors.dim, bg = colors.bg },
@@ -119,9 +104,17 @@ return {
           lualine_a = {
             {
               "mode",
+              fmt = function(name)
+                return "-- " .. name .. " --"
+              end,
             },
           },
-          lualine_b = { "diff" },
+          lualine_b = {
+            {
+              "diff",
+              diff_color = { added = text, modified = text, removed = text },
+            },
+          },
           lualine_c = { relative_path },
           lualine_x = {
             "lsp_status",
@@ -129,6 +122,7 @@ return {
           lualine_y = {
             {
               "diagnostics",
+              diagnostics_color = { error = text, warn = text, info = text, hint = text },
             },
           },
           lualine_z = {},
