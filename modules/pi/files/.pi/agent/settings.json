@@ -1,6 +1,6 @@
 {
   "lastChangelogVersion": "1.7.0",
-  "theme": "system",
+  "theme": "nordic",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-5-5",
   "defaultThinkingLevel": "high",
@@ -10,8 +10,27 @@
   "packages": [
     "npm:pi-zentui@0.18.1",
     "npm:pi-web-access@0.13.0",
-    "npm:modern-web-guidance@1.0.3"
+    "npm:modern-web-guidance@1.0.3",
+    "npm:pi-simple-markdown@1.5.2-patch.2",
+    "npm:pi-code-render@0.1.10",
+    "npm:@jadelclemens/pi-alert-box@0.1.1",
+    "npm:@vanillagreen/pi-tool-renderer@2.0.16",
+    "npm:pi-vim-editor@0.10.1"
   ],
+  "kendex": {
+    "extensionManager": {
+      "config": {
+        "@vanillagreen/pi-tool-renderer": {
+          "registerBatchTool": true,
+          "renderMutationTools": true,
+          "splitDiffs": true,
+          "wordDiffHighlights": true,
+          "styledCodeBlocks": false,
+          "compactUserMessages": false
+        }
+      }
+    }
+  },
   "outputPad": 1,
   "hideThinkingBlock": true,
   "editorPaddingX": 0,
