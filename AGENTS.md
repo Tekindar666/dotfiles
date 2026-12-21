@@ -10,7 +10,7 @@
 
 - `modules/<name>/` — one module per app: `module.toml`, `files/`, `files-macos/`, `files-arch/`, `steps/*.sh`
 - `modules/zsh/files-<platform>/.zshrc` — platform Zsh entrypoints; `modules/zsh/files/.config/zsh/platform/` — platform shell paths
-- `modules/pi/sandbox/` — Pi sandbox image and Codex proxy kit
+- `modules/pi/sandbox/` — Pi sandbox image, `pi-workers` sandbox setup for Orchestrator workers, and Codex proxy kit
 - `modules/{hyprland,ags,vicinae,sddm}/` — Arch-only desktop session; `modules/sddm/` holds the theme its step installs into `/usr` and `/etc`
 - `modules/rime/` — Fcitx5 Rime package and a step that clones rime-ice into `~/.local/share/fcitx5/rime`
 - `tui/` — Go TUI and CLI (`dotfiles`): module selection, packages, links, steps
