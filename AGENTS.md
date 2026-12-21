@@ -1,5 +1,9 @@
 # Dotfiles
 
+## Goal
+
+Every app, tool, or service added to a machine must be reinstallable from this repo through `install.sh`. Add it as a module (or to an existing one): packages in `module.toml`, config under `files*/`, and any other setup, such as enabling a systemd or launchd service, in an idempotent step. Don't leave setup that only exists as manual commands; if a part truly can't be automated (like signing in), say so in the module's `description`.
+
 ## Branch Strategy
 
 - **main** — active shared configuration for macOS and Arch Linux
@@ -10,7 +14,7 @@
 
 - `modules/<name>/` — one module per app: `module.toml`, `files/`, `files-macos/`, `files-arch/`, `steps/*.sh`
 - `modules/zsh/files-<platform>/.zshrc` — platform Zsh entrypoints; `modules/zsh/files/.config/zsh/platform/` — platform shell paths
-- `modules/pi/sandbox/` — Pi sandbox image, and `pi-workers` sandbox setup for Orchestrator workers
+- `modules/pi/sandbox/` — `pi-workers` sandbox setup for Orchestrator workers
 - `modules/{hyprland,ags,vicinae,sddm}/` — Arch-only desktop session; `modules/sddm/` holds the theme its step installs into `/usr` and `/etc`
 - `modules/rime/` — Fcitx5 Rime package and a step that clones rime-ice into `~/.local/share/fcitx5/rime`
 - `tui/` — Go TUI and CLI (`dotfiles`): module selection, packages, links, steps

@@ -18,14 +18,14 @@ Restart Pi after migration so previously loaded integrations are unloaded. Do no
 
 ## Inside a Docker sandbox
 
-Host-side sandbox installation and the Dockerfile are separate from this installer. Inside an existing Linux sandbox, with this checkout available, run:
+Host-side sandbox setup is separate from this installer (see the [workers sandbox setup](../modules/pi/sandbox/README.md)). Inside an existing Linux sandbox, with this checkout available, run:
 
 ```bash
 ./install.sh --sandbox-only
 PI_CODING_AGENT_DIR="$HOME/.pi/sandbox-agent" pi
 ```
 
-The Dockerfile must provide Bash, Node.js 22.19 or newer, npm, pnpm, Pi, Git, and curl on `PATH`. The flag checks these prerequisites before changing configuration. It does not install packages, create a VM, configure networking, or prove that the current machine is isolated. Do not run it on the host expecting it to create isolation.
+The sandbox must provide Bash, Node.js 22.19 or newer, npm, pnpm, Pi, Git, and curl on `PATH`. The flag checks these prerequisites before changing configuration. It does not install packages, create a VM, configure networking, or prove that the current machine is isolated. Do not run it on the host expecting it to create isolation.
 
 This mode configures a separate profile at `~/.pi/sandbox-agent`, leaving `~/.pi/agent` and host dotfiles untouched. Set `PI_CODING_AGENT_DIR` to that absolute path in the sandbox environment to use plain `pi`; without it, Pi uses its normal profile. Run the installer as the same user that will run Pi, not as root on behalf of that user.
 
