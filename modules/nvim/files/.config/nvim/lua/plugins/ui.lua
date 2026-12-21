@@ -109,23 +109,21 @@ return {
               end,
             },
           },
-          lualine_b = {
-            {
-              "diff",
-              diff_color = { added = text, modified = text, removed = text },
-            },
-          },
-          lualine_c = { relative_path },
+          lualine_b = { relative_path },
+          lualine_c = { "branch" },
           lualine_x = {
-            "lsp_status",
-          },
-          lualine_y = {
             {
               "diagnostics",
               diagnostics_color = { error = text, warn = text, info = text, hint = text },
             },
           },
-          lualine_z = {},
+          lualine_y = {
+            {
+              "diff",
+              diff_color = { added = text, modified = text, removed = text },
+            },
+          },
+          lualine_z = { "lsp_status" },
         },
         inactive_sections = {
           lualine_a = {},
