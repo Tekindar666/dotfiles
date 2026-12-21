@@ -12,6 +12,21 @@ give me room to understand and respond before moving to the next issue.
 don't add comments most of the time, unless i specifically ask for them. add them when needed to explain a non-obvious constraint or decision, not to repeat the code.
 check relevant project and subdirectory AGENTS.md files, and README.md when more context is needed.
 
+## subdir readme
+
+a subdir README.md says what is true now and what is left, not a plan:
+
+```md
+# auth module
+concise explanation of what it does and how.
+
+# status
+- [ ] item: what to do, which files, and the settled decision behind it.
+```
+
+- status lists only open items. write new items only when i ask, e.g. at the end of planning.
+- when you finish an item, remove it and fold what changed into the description, unless i say i'll do it.
+- if a decision behind an item changes, update the item in the same change.
 
 ## safety
 

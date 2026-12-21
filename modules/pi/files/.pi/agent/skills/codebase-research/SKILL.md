@@ -29,7 +29,7 @@ Use definitions, callers, types, and relevant tests to verify claims. Use LSP na
 
 ## Walk together
 
-Follow the global Neovim guidance for small ordered quickfix reading sets and live buffers. Start with the current step and its essential dependencies, not a directory dump. Explain unfamiliar syntax or library calls when they block understanding.
+Give me a small, ordered set of path:line locations to read. Start with the current step and its essential dependencies, not a directory dump. Explain unfamiliar syntax or library calls when they block understanding.
 
 Pause for my questions before advancing. Cover alternate branches and failure paths one at a time after the main path, or when they are the question being investigated. Use mermaid if it makes the data flow clearer; don't replace reading the real functions with a diagram.
 
