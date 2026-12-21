@@ -16,7 +16,7 @@ lua/
     ├── editor.lua    -- navigation, file browser, formatting, markdown rendering
     ├── git.lua       -- gitsigns, zdiff
     ├── lsp.lua       -- LSP, completion, Mason tools
-    ├── pi.lua        -- Sidekick CLI integration
+    ├── ai.lua        -- Sidekick CLI integration
     └── extra.lua     -- language-specific (Typst)
 ```
 
@@ -44,7 +44,7 @@ lua/
 - **TypeScript presets** — copy the configs from [`templates/typescript`](../../templates/typescript/README.md) into new projects. They are not applied globally.
 
 ### Agent
-- **sidekick.nvim** — tmux-backed AI CLI integration; `<leader>aa` toggles the CLI, `<leader>ap` selects a saved prompt, and `<leader>ai` enters a custom prompt. Next Edit Suggestions and Ctrl+. mappings are disabled.
+- **sidekick.nvim** — AI CLI integration in a Neovim terminal split; `<leader>aa` toggles pi, `<leader>ap` selects a saved prompt (`check`, `diagnostics`, `explain`, `implement`, `review`, `why`; built-in prompts are replaced), and `<leader>ai` enters a custom prompt. Next Edit Suggestions and Ctrl+. mappings are disabled.
 
 ### Git
 - **gitsigns.nvim** — sign column + inline current-line blame
