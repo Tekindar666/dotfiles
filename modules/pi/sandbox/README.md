@@ -45,6 +45,21 @@ git clone https://github.com/Tekindar666/dotfiles.git ~/dotfiles
 
 Log in to Pi inside the sandbox: run `sbx exec -it pi-workers bash -lc pi`, then `/login` and choose Anthropic. Check it with `sbx exec pi-workers bash -lc 'pi -p "reply with ok"'`.
 
+Workers commit, push their task branch, and open PRs. Create a fine-grained GitHub token with Contents and Pull requests set to read and write for the repositories workers may use, and store it on the host, scoped to this sandbox. `sbx` prompts for the value; the proxy adds it to GitHub requests, and the VM only sees a placeholder:
+
+```bash
+sbx secret set github --sandbox pi-workers
+```
+
+There is no SSH inside the VM, so rewrite SSH remotes to HTTPS and set the commit identity:
+
+```bash
+sbx exec pi-workers bash -lc '
+git config --global user.name "Edward Tan"
+git config --global user.email "edwardjtan.dev@gmail.com"
+git config --global url."https://github.com/".insteadOf "git@github.com:"'
+```
+
 Docker Sandboxes also places an `AGENTS.md` about the sandbox environment above the shared folder (`/Users/<you>/AGENTS.md` inside the VM). Pi loads it as context for workers.
 
 The Pi login is stored inside the VM. A worker could read it, which is an accepted trade-off. It survives `sbx stop`, but `sbx rm` deletes it. Don't copy the host `auth.json` in: refresh tokens can be single-use, and the host and sandbox would invalidate each other. Don't save the sandbox as a template after logging in; templates capture the token.
