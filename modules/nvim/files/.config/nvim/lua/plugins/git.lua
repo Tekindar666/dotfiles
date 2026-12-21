@@ -8,15 +8,4 @@ return {
       current_line_blame_opts = { delay = 300 },
     },
   },
-
-  -- one buffer diff
-  {
-    "martindur/zdiff.nvim",
-    cmd = "Zdiff",
-    keys = {
-      { "<leader>zd", "<cmd>Zdiff<cr>", desc = "Zdiff (uncommitted)" },
-      { "<leader>zD", "<cmd>Zdiff origin/develop<cr>", desc = "Zdiff (vs origin/develop)" },
-    },
-    opts = {},
-  },
 }

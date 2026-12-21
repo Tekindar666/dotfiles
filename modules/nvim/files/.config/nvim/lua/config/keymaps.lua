@@ -8,11 +8,6 @@ local keymap = vim.keymap -- for conciseness
 -- clear search highlights
 keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "Clear search highlights" })
 
--- toggle inlay hints
-keymap.set("n", "<leader>i", function()
-  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-end, { desc = "Toggle inlay hints" })
-
 -- exit terminal mode with Alt-n
 keymap.set("t", "<A-n>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
@@ -20,9 +15,36 @@ keymap.set("t", "<A-n>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- open oil with -
-keymap.set("n", "-", "<cmd>Oil<CR>")
+keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open Parent Directory (Oil)" })
 
-for _, lhs in ipairs({ "<leader>gg", "<leader>gG" }) do
+for _, lhs in ipairs({
+  "<leader>gg",
+  "<leader>gG",
+  "<S-h>",
+  "<S-l>",
+  "[b",
+  "]b",
+  "<leader>bb",
+  "<leader>`",
+  "<leader>bd",
+  "<leader>bo",
+  "<leader>bi",
+  "<leader>bD",
+  "<leader><tab>l",
+  "<leader><tab>o",
+  "<leader><tab>f",
+  "<leader><tab><tab>",
+  "<leader><tab>]",
+  "<leader><tab>d",
+  "<leader><tab>[",
+  "<leader>uA",
+  "<C-Up>",
+  "<C-Down>",
+  "<C-Left>",
+  "<C-Right>",
+  "<leader>wm",
+  "<leader>ur",
+}) do
   if vim.fn.maparg(lhs, "n") ~= "" then
     keymap.del("n", lhs)
   end

@@ -13,6 +13,30 @@ return {
   -- Snacks picker layout
   {
     "folke/snacks.nvim",
+    keys = {
+      { "<leader>,", false },
+      { "<leader>fb", false },
+      { "<leader>fB", false },
+      { "<leader>sB", false },
+      { "<leader><space>", false },
+      { "<leader>/", false },
+      { "<leader>fe", false },
+      { "<leader>fE", false },
+      {
+        "<leader>e",
+        function()
+          Snacks.explorer({ cwd = LazyVim.root() })
+        end,
+        desc = "Explorer Snacks (root dir)",
+      },
+      {
+        "<leader>E",
+        function()
+          Snacks.explorer()
+        end,
+        desc = "Explorer Snacks (cwd)",
+      },
+    },
     opts = {
       dashboard = {
         preset = {
@@ -191,7 +215,7 @@ return {
   -- Trouble diagnostics
   {
     "folke/trouble.nvim",
-    dependencies = { "nvim-tree/nvim-web-devicons", "folke/todo-comments.nvim" },
+    dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
       focus = true,
       modes = { quickfix = quickfix, qflist = quickfix },
@@ -202,7 +226,10 @@ return {
       { "<leader>xd", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", desc = "Open trouble document diagnostics" },
       { "<leader>xq", "<cmd>Trouble quickfix toggle<CR>", desc = "Open trouble quickfix list" },
       { "<leader>xl", "<cmd>Trouble loclist toggle<CR>", desc = "Open trouble location list" },
-      { "<leader>xt", "<cmd>Trouble todo toggle<CR>", desc = "Open todos in trouble" },
+      { "<leader>xx", false },
+      { "<leader>xX", false },
+      { "<leader>xQ", false },
+      { "<leader>xL", false },
     },
   },
 
