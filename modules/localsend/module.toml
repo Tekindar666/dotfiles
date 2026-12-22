@@ -1,0 +1,5 @@
+description = "LocalSend file sharing"
+
+[packages]
+cask = ["localsend"]
+aur = ["localsend-bin"]

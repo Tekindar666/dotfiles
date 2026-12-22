@@ -14,9 +14,12 @@ git clone https://github.com/Tekindar666/dotfiles.git ~/dotfiles && ~/dotfiles/i
 - nvim, zed: editors
 - ghostty, kitty: terminals
 - tmux, workmux, worktrunk: terminal multiplexer and worktree managers
-- lsd, fastfetch: `ls` replacement and system info
+- lsd, fastfetch, btop: `ls` replacement, system info, and resource monitor
 - mise: runtime versions (Node.js, Go, Rust, Python)
 - pi: Pi coding agent
+- docker: Docker and Docker Sandboxes (`sbx`) for agent workers
+- rex: Rex terminal multiplexer config
+- tailscale, localsend: VPN and local file sharing
 - handy: speech-to-text
 - fcitx5, rime: input method with rime-ice (packages on Arch only; install Fcitx5 by hand on macOS)
 

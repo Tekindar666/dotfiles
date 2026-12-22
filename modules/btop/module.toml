@@ -1,0 +1,6 @@
+description = "btop resource monitor"
+link = "files"
+
+[packages]
+brew = ["btop"]
+pacman = ["btop"]

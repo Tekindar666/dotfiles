@@ -1,0 +1,5 @@
+description = "Tailscale VPN"
+
+[packages]
+cask = ["tailscale-app"]
+pacman = ["tailscale"]

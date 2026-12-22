@@ -1,0 +1,7 @@
+description = "Docker and Docker Sandboxes (sbx) for agent workers"
+
+[packages]
+brew = ["docker"]
+cask = ["docker/tap/sbx"]
+pacman = ["docker", "docker-compose"]
+aur = ["docker-sbx-bin"]
