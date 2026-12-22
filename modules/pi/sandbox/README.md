@@ -15,6 +15,14 @@ sbx daemon restart
 sbx policy init balanced
 ```
 
+On Arch Linux, `sbx` isn't officially supported, but the AUR package `docker-sbx-bin` repackages Docker's official Linux tarball. It needs KVM (`/dev/kvm`) and a Secret Service keyring such as gnome-keyring, where `sbx` stores the Docker login:
+
+```bash
+yay -S docker-sbx-bin
+```
+
+If the keyring is still locked after a reboot (for example, when you only connect over SSH), `sbx` fails with "keychain is locked" until you log in to the desktop once.
+
 Create the sandbox. Spell `Projects` with a capital P: the VM is case-sensitive, and git worktrees record the path they were created with.
 
 ```bash
@@ -30,7 +38,8 @@ v=v26.15.1
 sudo apt-get update -qq || true
 sudo apt-get install -y -qq libatomic1
 sudo mkdir -p /opt/node && sudo chown agent:agent /opt/node
-curl -fsSL "https://nodejs.org/dist/$v/node-$v-linux-arm64.tar.gz" | tar -xz -C /opt/node --strip-components=1
+arch=$(uname -m | sed "s/x86_64/x64/; s/aarch64/arm64/")
+curl -fsSL "https://nodejs.org/dist/$v/node-$v-linux-$arch.tar.gz" | tar -xz -C /opt/node --strip-components=1
 echo "export PATH=/opt/node/bin:\$PATH" | sudo tee -a /etc/sandbox-persistent.sh
 echo "export PI_CODING_AGENT_DIR=/home/agent/.pi/sandbox-agent" | sudo tee -a /etc/sandbox-persistent.sh'
 
