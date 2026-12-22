@@ -1,6 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-format = '$hostname$directory$git_metrics$line_break$character'
+format = '$hostname$directory$golang$nodejs$python$rust$git_metrics$fill$git_branch$line_break$character'
 add_newline = true
 
 [hostname]
@@ -18,6 +18,38 @@ disabled = false
 added_style = 'fg:#475266'
 deleted_style = 'fg:#475266'
 format = '( [+$added]($added_style))( [-$deleted]($deleted_style))'
+
+[golang]
+symbol = ' '
+version_format = '${major}.${minor}'
+format = '  [$symbol$version]($style)'
+style = 'fg:#8FBCBB'
+
+[nodejs]
+symbol = ' '
+version_format = '${major}.${minor}'
+format = '  [$symbol$version]($style)'
+style = 'fg:#8FBCBB'
+
+[python]
+symbol = ' '
+version_format = '${major}.${minor}'
+format = '  [$symbol$version]($style)'
+style = 'fg:#8FBCBB'
+
+[rust]
+symbol = ' '
+version_format = '${major}.${minor}'
+format = '  [$symbol$version]($style)'
+style = 'fg:#8FBCBB'
+
+[fill]
+symbol = ' '
+
+[git_branch]
+symbol = ' '
+format = '[$symbol$branch]($style) '
+style = 'fg:#81A1C1'
 
 [character]
 format = ' $symbol '
