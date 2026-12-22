@@ -1,5 +1,4 @@
 {
-  "lastChangelogVersion": "1.7.0",
   "theme": "nordic",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-5-5",
@@ -45,9 +44,5 @@
   "markdown": {
     "codeBlockIndent": "",
     "mermaid": "final"
-  },
-  "deviceId": "d45a5f27-6e58-4374-953c-c3296b852509",
-  "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access@0.13.0\",\"scope\":\"user\"}": "0.13.0"
   }
 }
