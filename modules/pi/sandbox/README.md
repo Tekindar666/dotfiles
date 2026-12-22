@@ -2,7 +2,7 @@
 
 ## Workers sandbox
 
-`pi-workers` is one long-lived sandbox for Orchestrator workers. It shares `~/Projects` read-write at the same absolute path, so every worktree and run folder under it is visible to all workers. Interactive Pi sessions stay on the host.
+`pi-workers` is one long-lived sandbox for Orchestrator workers. It shares `~/projects` read-write at the same absolute path, so every worktree and run folder under it is visible to all workers. Interactive Pi sessions stay on the host.
 
 Run once on the host:
 
@@ -23,10 +23,10 @@ yay -S docker-sbx-bin
 
 If the keyring is still locked after a reboot (for example, when you only connect over SSH), `sbx` fails with "keychain is locked" until you log in to the desktop once.
 
-Create the sandbox. Spell `Projects` with a capital P: the VM is case-sensitive, and git worktrees record the path they were created with.
+Create the sandbox. Keep the folder name lowercase, `~/projects`, on every machine: the VM is case-sensitive, and git worktrees record the path they were created with.
 
 ```bash
-sbx create --name pi-workers --skills off --static-mcp none shell "$HOME/Projects"
+sbx create --name pi-workers --skills off --static-mcp none shell "$HOME/projects"
 ```
 
 The `shell` template has no Node.js, and Balanced blocks `deb.debian.org`, so install Node from nodejs.org. Its `libatomic1` dependency comes from the allowed `dhi.io` repository. Pick the current LTS version from <https://nodejs.org/dist/index.json>; Pi needs 22.19 or newer.
