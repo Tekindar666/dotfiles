@@ -118,7 +118,30 @@ keymap.set("v", "<", "<gv", { desc = "Indent left and reselect" })
 keymap.set("v", ">", ">gv", { desc = "Indent right and reselect" })
 vim.keymap.set("v", "<leader>C", "gc", { desc = "Comment/uncomment selection", remap = true })
 
--- clear multicursors (Ctrl-L is taken by tmux-navigator)
+-- move between nvim splits, then out to the tmux or Rex pane beside nvim
+for key, dir in pairs({
+  h = { rex = "left", tmux = "L" },
+  j = { rex = "down", tmux = "D" },
+  k = { rex = "up", tmux = "U" },
+  l = { rex = "right", tmux = "R" },
+}) do
+  local lhs = "<C-" .. key .. ">"
+  keymap.set({ "n", "x" }, lhs, function()
+    local win = vim.api.nvim_get_current_win()
+    vim.cmd.wincmd(key)
+    if vim.api.nvim_get_current_win() ~= win then
+      return
+    end
+    if vim.env.TMUX then
+      vim.system({ "tmux", "select-pane", "-t", vim.env.TMUX_PANE, "-" .. dir.tmux })
+    elseif vim.env.REX_BLOCK then
+      vim.system({ "rex", "focus", dir.rex })
+    end
+  end, { desc = "Go to " .. dir.rex .. " window or pane" })
+  keymap.set("t", lhs, "<C-\\><C-n>" .. lhs, { remap = true, desc = "Go to " .. dir.rex .. " window or pane" })
+end
+
+-- clear multicursors (Ctrl-L is taken by pane navigation)
 keymap.set("n", "<leader>mc", function()
   local ns = vim.api.nvim_create_namespace("nvim.multicursor")
   vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)

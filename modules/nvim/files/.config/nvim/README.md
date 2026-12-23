@@ -35,7 +35,7 @@ lua/
 - **flash.nvim** — jump/treesitter motion (`s` / `S` / `r` / `R`)
 - **nvim-surround** — surround text objects (`gsa`, `gsd`, `gsr`)
 - **nvim-ufo** — LSP-backed code folding (`zR` / `zM`)
-- **vim-tmux-navigator** — `<C-h/j/k/l>` across nvim splits and tmux panes
+- **pane navigation** (`config/keymaps.lua`) — `<C-h/j/k/l>` across nvim splits, then tmux or Rex panes
 - **trouble.nvim** — diagnostics (`<leader>x*`), wrapped plain-text quickfix reading sets (`<leader>xq`), and file outline (`<leader>cs`)
 - **render-markdown.nvim** — explicitly disabled; Markdown syntax highlighting and language support remain enabled
 - **snacks.nvim** — floating picker with preview hidden; relative import-path copying (`<leader>fi`)

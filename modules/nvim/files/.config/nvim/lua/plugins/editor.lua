@@ -94,30 +94,6 @@ return {
     },
   },
 
-  -- Tmux navigation
-  {
-    "christoomey/vim-tmux-navigator",
-    cmd = {
-      "TmuxNavigateLeft",
-      "TmuxNavigateDown",
-      "TmuxNavigateUp",
-      "TmuxNavigateRight",
-      "TmuxNavigatePrevious",
-      "TmuxNavigatorProcessList",
-    },
-    keys = {
-      { "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>", mode = { "n", "x" } },
-      { "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>", mode = { "n", "x" } },
-      { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>", mode = { "n", "x" } },
-      { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>", mode = { "n", "x" } },
-      { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
-      { "<c-h>", "<C-\\><C-n><cmd>TmuxNavigateLeft<cr>", mode = "t" },
-      { "<c-j>", "<C-\\><C-n><cmd>TmuxNavigateDown<cr>", mode = "t" },
-      { "<c-k>", "<C-\\><C-n><cmd>TmuxNavigateUp<cr>", mode = "t" },
-      { "<c-l>", "<C-\\><C-n><cmd>TmuxNavigateRight<cr>", mode = "t" },
-    },
-  },
-
   {
     "folke/flash.nvim",
     event = "VeryLazy",

@@ -21,10 +21,21 @@ rex.bind("repeat/h", "pane.resize", { amount = 5, direction = "left" })
 rex.bind("ctrl+a>m", "pane.zoom")
 rex.bind("repeat/m", "pane.zoom")
 
-rex.bind("ctrl+a>shift+h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+a>shift+j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+a>shift+k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+a>shift+l", "pane.focus", { direction = "right" })
+-- nvim gets these keys itself and calls `rex focus` when it reaches its edge
+local function is_nvim(block_id)
+  local proc = rex.block.call("com.superlogical.terminal", "process", { block_id = block_id })
+  return proc ~= nil and proc.foreground ~= nil and proc.foreground.name == "nvim"
+end
+
+for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  rex.bind("ctrl+" .. key, function(ctx)
+    if ctx.block_id ~= nil and is_nvim(ctx.block_id) then
+      return false
+    end
+    rex.session.focus_direction({ direction = direction })
+    return true
+  end)
+end
 
 rex.bind("ctrl+a>shift+s", "session.switch")
 rex.bind("ctrl+a>c", "client.tab.new")
