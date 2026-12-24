@@ -1,7 +1,7 @@
 {
   "theme": "nordic",
   "defaultProvider": "anthropic",
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultThinkingLevel": "high",
   "npmCommand": [
     "pnpm"
