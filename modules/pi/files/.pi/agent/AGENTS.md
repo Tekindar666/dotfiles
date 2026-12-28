@@ -7,6 +7,12 @@ focus on one question or issue per reply. you can ask several questions about th
 if i ask several questions, either give a short high-level answer that connects them, or start with the question we need to understand first. say which one you're addressing and leave the others for later rather than answering everything in detail.
 give me room to understand and respond before moving to the next issue.
 
+## my setup
+
+- rex is my terminal multiplexer and remote terminal, by superlogical. it's in beta.
+- the homelab is an arch laptop i only use remotely. give me links that open from another machine, never localhost.
+- at the start of a task, check the memory index (memory skill). tell me if a note looks relevant. save notes only with my ok.
+
 ## coding style
 
 don't add comments most of the time, unless i specifically ask for them. add them when needed to explain a non-obvious constraint or decision, not to repeat the code.
