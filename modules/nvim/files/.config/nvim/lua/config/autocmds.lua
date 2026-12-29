@@ -39,3 +39,15 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.diagnostic.enable(false, { bufnr = args.buf })
   end,
 })
+
+-- LSP hover has no window option hook. Neovim sets the markdown filetype after
+-- opening the float and tags the window with its focus_id, so match on that.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function(args)
+    local win = vim.fn.bufwinid(args.buf)
+    if win ~= -1 and vim.w[win]["textDocument/hover"] then
+      vim.wo[win].winhighlight = "Normal:Normal"
+    end
+  end,
+})

@@ -3,6 +3,14 @@ if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
   vim.opt.clipboard = "unnamedplus"
 end
 
+-- ui2 is experimental and lives at vim._core.ui2 since Neovim 0.13.
+local has_ui2, ui2 = pcall(require, "vim._core.ui2")
+if has_ui2 and not vim.g.started_by_firenvim then
+  ui2.enable({})
+end
+
+vim.opt.cmdheight = 0
+vim.opt.winborder = "rounded"
 vim.opt.showcmd = true
 vim.opt.showtabline = 0
 vim.opt.ignorecase = true

@@ -44,24 +44,14 @@ for _, lhs in ipairs({
   "<C-Right>",
   "<leader>wm",
   "<leader>ur",
+  "<leader>fn",
+  "<leader>ft",
+  "<leader>fT",
 }) do
   if vim.fn.maparg(lhs, "n") ~= "" then
     keymap.del("n", lhs)
   end
 end
-
--- copy the current file's project-relative path
-keymap.set("n", "<leader>yp", function()
-  local file = vim.api.nvim_buf_get_name(0)
-  if file == "" then
-    vim.notify("Current buffer has no file", vim.log.levels.WARN)
-    return
-  end
-
-  local path = vim.fs.relpath(LazyVim.root(), file) or file
-  vim.fn.setreg("+", path)
-  vim.notify("Copied " .. path)
-end, { desc = "Yank File Path" })
 
 -- copy a selected file's import path relative to the current file
 keymap.set("n", "<leader>fi", function()
