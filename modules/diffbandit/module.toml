@@ -1,0 +1,5 @@
+description = "DiffBandit terminal diff viewer and Git workbench"
+
+[packages]
+brew = ["coreykaylor/tap/diffbandit"]
+aur = ["diffbandit-bin"]

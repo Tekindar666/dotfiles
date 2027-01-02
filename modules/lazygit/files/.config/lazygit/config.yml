@@ -3,4 +3,10 @@ gui:
   showRootItemInFileTree: false
 git:
   diffRenderers:
-    - command: delta --paging=never --line-numbers
+    - type: stdinFilter
+      name: diffbandit
+      colorArg: never
+      command: diffbandit pager --cells --{{colorScheme}} --width={{width}}
+    - type: extDiff
+      name: diffbandit ext-diff
+      command: diffbandit ext-diff --cells --{{colorScheme}} --width={{width}} --context={{diffContext}}

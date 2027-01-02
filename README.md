@@ -30,7 +30,7 @@ Fastfetch:
 
 - core: base command-line tools and fonts
 - zsh, starship: shell and prompt
-- git, lazygit, gh-dash: Git config, Lazygit, GitHub dashboard
+- git, lazygit, diffbandit, gh-dash: Git config, Lazygit, its DiffBandit diff view, GitHub dashboard
 - nvim, zed: editors
 - ghostty, kitty: terminals
 - tmux, workmux, worktrunk: terminal multiplexer and worktree managers

@@ -1,6 +1,7 @@
 -- Plugins I'm still trying out. Move one to stable.lua once it stays.
 return {
   -- Surround text objects
+  -- todo: find a better keymap
   {
     "kylechui/nvim-surround",
     version = "^3.0.0",
@@ -64,6 +65,7 @@ return {
     config = function(_, opts)
       require("sidekick").setup(opts)
       -- setup() deep-merges prompts with the built-in ones, so replace them afterwards
+      -- todo: not sure if i like this
       require("sidekick.config").cli.prompts = {
         check = "Check my code in {file}. Is it correct? Point out problems, don't fix them.",
         diagnostics = "Explain these diagnostics in {file}. Should I fix them?\n{diagnostics}",
@@ -140,6 +142,7 @@ return {
     },
   },
 
+  -- don't actually use this before
   {
     "topazape/md-preview.nvim",
     ft = { "markdown" },
@@ -185,25 +188,18 @@ return {
         },
       },
       plugins = { non_standalone = true },
-      injector = {
-        typescript = {
-          before = {
-            "class ListNode {",
-            "  val: number;",
-            "  next: ListNode | null;",
-            "",
-            "  constructor(val = 0, next: ListNode | null = null) {",
-            "    this.val = val;",
-            "    this.next = next;",
-            "  }",
-            "}",
-          },
-        },
-      },
       theme = {
         normal = { fg = "#d8dee9" },
         alt = { fg = "#9aa5b5" },
       },
     },
+  },
+  -- check diff
+  {
+    "CoreyKaylor/diffbandit.nvim",
+    -- Optional: fetch the ~250 KB prebuilt Rust core (pure Lua works without this)
+    build = ":DiffBandit native install",
+    cmd = { "DiffBandit", "DiffBanditLaunch" },
+    opts = {},
   },
 }

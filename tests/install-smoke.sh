@@ -74,6 +74,10 @@ available() {
     [[ -z "$platforms" || "$platforms" == *"\"$EXPECTED_PLATFORM\""* ]]
 }
 
+links_files() {
+    grep -qE '^link *= *"files"' "$MODULES/$1/module.toml"
+}
+
 expect_no_backups() {
     if find "$1" -name '*.backup.*' -print -quit | grep -q .; then
         fail "Unexpected backups in $1"
@@ -110,9 +114,7 @@ install --yes --modules "$apply_modules" --home "$TEST_HOME"
 
 for module_dir in "$MODULES"/*/; do
     name="$(basename "$module_dir")"
-    case "$name" in
-        git | fcitx5 | worktrunk) continue ;;
-    esac
+    links_files "$name" && continue
     available "$name" || continue
     for source in "$module_dir"files/.config/*; do
         [[ -e "$source" ]] || continue
@@ -126,6 +128,8 @@ expect_link "$TEST_HOME/.config/git/ignore" "$MODULES/git/files/.config/git/igno
 expect_real_dir "$TEST_HOME/.config/git"
 expect_link "$TEST_HOME/.config/worktrunk/config.toml" "$MODULES/worktrunk/files/.config/worktrunk/config.toml"
 expect_real_dir "$TEST_HOME/.config/worktrunk"
+expect_link "$TEST_HOME/.config/btop/btop.conf" "$MODULES/btop/files/.config/btop/btop.conf"
+expect_real_dir "$TEST_HOME/.config/btop"
 expect_link "$TEST_HOME/.pi/agent/settings.json" "$MODULES/pi/files/.pi/agent/settings.json"
 expect_link "$TEST_HOME/.pi/agent/skills" "$MODULES/pi/files/.pi/agent/skills"
 expect_link "$TEST_HOME/.pi/web-search.json" "$MODULES/pi/files/.pi/web-search.json"
